@@ -58,14 +58,14 @@ jobs:
       - name: Run Automated Tests (Unit, Widget, Layout & On-Device ML)
         run: flutter test --no-pub
 
-      - name: Build Android APK
-        run: flutter build apk --debug
+      - name: Build Android Release APK
+        run: flutter build apk --release
 
       - name: Upload VKU Healthy Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: vku-healthy-android-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
   ios-build:
