@@ -1,92 +1,96 @@
 <div align="center">
 
-<img src="website/assets/logo-mark.svg" width="72" alt="TTTTup logo"/>
+<img src="website/assets/logo-mark.svg" width="72" alt="VKU Healthy logo"/>
 
-# TTTTup
+# VKU Healthy
 
-**One calm place for your daily health: activity, nutrition, water, sleep, mood and weight, with an AI coach and a friendly Arena.**
+**Ứng dụng Đa nền tảng Theo dõi Sức khỏe Offline-First tích hợp On-Device Machine Learning (TFLite), Google ML Kit & Trợ lý AI Vita**
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.12-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev)
+[![Machine Learning](https://img.shields.io/badge/On--Device_ML-TFLite_%2B_MLP-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)](ml_training/VKU_Healthy_ML_Training.ipynb)
 [![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com)
-[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white)](https://play.google.com/store/apps/details?id=com.vitalup.app)
-[![Website](https://img.shields.io/badge/Web-vitalup.live-0EA5B7?style=flat-square)](https://vitalup.live)
 
-[Features](#features) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Getting started](#getting-started) · [Testing](#testing)
+[Tính năng](#tính-năng-chính) · [Machine Learning On-Device](#on-device-machine-learning-pipeline) · [Kiến trúc Clean Architecture](#kiến-trúc-hệ-thống) · [Cài đặt & Chạy](#cài-đặt--chạy-dự-án) · [Kiểm thử tự động](#kiểm-thử-tự-động)
 
 </div>
 
 ---
 
-## Overview
+## Tổng quan
 
-TTTTup is a Flutter health app built offline first. Everything you log is
-saved on the device straight away and synced to Supabase when a connection is
-available, so the app works the same on a plane, on a trail or in a basement
-gym.
+**VKU Healthy** là ứng dụng chăm sóc sức khỏe và thể chất đa nền tảng (Android, iOS) được thiết kế theo triết lý **Offline-First** và kiến trúc **Clean Architecture**. Mọi nhật ký sức khỏe của người dùng được lưu tức thì xuống cơ sở dữ liệu cục bộ trên thiết bị (**Isar** và **Drift/SQLite**) và đồng bộ tự động hai chiều lên **Supabase** ngay khi có kết nối mạng.
 
-- **Track:** GPS and timed workouts, meals (AI photo scanner, barcode, search),
-  water, sleep, mood and stress, weight and screen time.
-- **Understand:** trend charts for every tracker, weekly summaries, a
-  clinician-friendly health report and an AI coach, Vita, that reads your own
-  numbers.
-- **Stay motivated:** points, levels, streaks with rest days, 32 badges,
-  friends, challenges and community leaderboards, all kept in the Arena so
-  Home stays focused on health.
+Điểm nhấn công nghệ của **VKU Healthy** là sự kết hợp lai (Hybrid AI/ML) giữa:
+1. **On-Device Machine Learning (`assets/ml/*.tflite` & Dart Neural Inference Engine):** Chạy suy luận mạng nơ-ron đa tầng (MLP) và hồi quy Ridge trực tiếp trên thiết bị với độ trễ `< 5 ms`, hoạt động **100% Offline** không phụ thuộc Internet.
+2. **Google ML Kit On-Device:** Quét mã vạch sản phẩm (`google_mlkit_barcode_scanning`) và nhận dạng ký tự quang học bảng thành phần dinh dưỡng (`google_mlkit_text_recognition`).
+3. **Cloud Vision & LLM có kiểm soát (Vita AI):** Nhận diện thực phẩm đa món và tư vấn dinh dưỡng qua Supabase Edge Functions (chuỗi dự phòng Gemini → Groq đối chiếu CSDL chuẩn USDA FoodData Central).
 
-Android is the primary platform (home screen widgets, Health Connect, push and
-Crashlytics). The iOS project builds in CI; widgets, push and Crashlytics are
-not set up there yet.
+---
 
-## Features
+## Tính năng chính
 
-| Area | What it does |
+| Phân hệ | Mô tả chi tiết |
 | :--- | :--- |
-| **Activity** | GPS workouts (walk, run, cycle, trek, climb) on Mapbox with offline map areas, a wall-clock workout timer for gym, yoga, HIIT and more, voice coach, music controls, BLE heart rate straps, daily and weekly activity goals. |
-| **Nutrition** | AI photo scanner, barcode lookup (Open Food Facts fallback), label OCR, food search, custom foods, daily calorie and macro goals, AI diet plans with alternative dishes. |
-| **Water, sleep, weight** | One-tap logging, goals that can be removed, sleep estimated from screen-off time and confirmed by the user, Health Connect import. |
-| **Mood and stress** | Daily check-ins and a stress estimate from check-ins and lifestyle triggers. |
-| **Screen time** | Daily usage and top apps from Android Usage Access, with an optional limit. |
-| **Vita (AI coach)** | Chat, health analysis, stress guide and diet plan help, limited to health topics and the user's own data. Nothing is sent before the user consents. |
-| **Arena** | Points, 20 levels, streaks with rest days, badges, friends, challenges, global / city / interest leaderboards and weekly and monthly awards. Scoring runs on the server. |
-| **Reports** | Weekly summary push, a shareable health report (7, 30 or 90 days) and a full data export (CSV and JSON). |
-| **Widgets and shortcuts** | Android home screen widgets (Today, custom metrics, water, mood check-in, shortcuts) and launcher shortcuts. |
-| **Privacy and security** | Keystore-backed session, optional biometric app lock with secure screens, row level security on every table, analytics opt-out, in-app account deletion. |
-| **Accessibility** | Honours the system text size up to 1.5x with layouts that reflow instead of cutting text, and contrast-checked colours in light and dark themes. |
+| **ML Health Lab (On-Device ML)** | Suy luận mạng nơ-ron ngoại tuyến: dự đoán điểm **Sẵn sàng cơ thể (Readiness Score 0–100)**, phân loại **4 mức nguy cơ Stress/Burnout** kèm giải thích đóng góp đặc trưng (Feature Attribution), dự báo xu hướng cân nặng 7 ngày và **phân loại ảnh món ăn Việt Nam & Healthy 100% Offline**. |
+| **Vận động & GPS (Activity)** | Theo dõi chạy bộ, đi bộ, đạp xe, leo núi trên bản đồ Mapbox (hỗ trợ bản đồ ngoại tuyến), đồng hồ tập luyện Gym/Yoga/HIIT chạy nền, huấn luyện viên giọng nói (TTS) và kết nối đai nhịp tim BLE. |
+| **Dinh dưỡng (Food Scanner)** | Quét ảnh bữa ăn bằng Cloud AI + tự động chuyển sang **On-Device ML Classifier** khi mất mạng; quét Barcode (Open Food Facts); đọc nhãn OCR dinh dưỡng; lập thực đơn AI có món thay thế. |
+| **Nước, Giấc ngủ, Cân nặng** | Ghi nhật ký một chạm, tự động ước tính thời lượng ngủ, đồng bộ dữ liệu với Google Health Connect & Apple Health. |
+| **Tâm trạng & Screen Time** | Theo dõi cảm xúc hằng ngày, thống kê thời gian dùng màn hình và phát hiện các tác nhân gây căng thẳng. |
+| **Vita (AI Health Coach)** | Trò chuyện sức khỏe ngữ cảnh hóa theo dữ liệu thực của người dùng với cơ chế kiểm soát quyền riêng tư (AI Consent) và giới hạn tần suất (Rate Limiting). |
+| **Arena & Gamification** | Hệ thống điểm, 20 cấp độ, chuỗi ngày liên tiếp (Streaks) có ngày nghỉ bảo vệ, 32 huy hiệu 3D, thử thách bạn bè và bảng xếp hạng tính điểm chống gian lận từ phía Server (Postgres RPC). |
 
-## Architecture
+---
 
-Each feature lives in `lib/features/<feature>/` with `data`, `domain` and
-`presentation` layers. State is managed with Cubits and Blocs, dependencies
-are registered with `get_it`, and navigation uses `go_router`.
+## On-Device Machine Learning Pipeline
+
+Toàn bộ mã nguồn huấn luyện, tạo tập dữ liệu đặc trưng, kiểm định chéo và xuất mô hình TFLite nằm tại thư mục [`ml_training/`](ml_training/):
+- Notebook huấn luyện & biểu đồ đánh giá: [`ml_training/VKU_Healthy_ML_Training.ipynb`](ml_training/VKU_Healthy_ML_Training.ipynb)
+- Script huấn luyện tái lập: [`ml_training/train_vku_ml_models.py`](ml_training/train_vku_ml_models.py)
+- Tệp mô hình nhúng trong ứng dụng: `assets/ml/vku_health_readiness.tflite`, `assets/ml/vku_food_classifier.tflite`, `assets/ml/vku_ml_models.json`
+
+### Kết quả thực nghiệm trên tập Kiểm thử độc lập (20% Hold-out Test Set)
+
+| Mô hình | Kiến trúc | Đầu vào | Độ chính xác / Sai số | Dung lượng TFLite |
+| :--- | :--- | :--- | :--- | :--- |
+| **Health Readiness & Stress Classifier** | MLP `10 → 24 (ReLU) → 12 (ReLU) → 4 (Softmax)` | 10 chỉ số sinh học & hành vi | **Accuracy: 86.44%** · **Macro F1: 86.28%** | `2.69 KB` |
+| **Readiness Score Regressor** | MLP `10 → 16 (ReLU) → 1 (Linear)` | 10 chỉ số sinh học chuẩn hóa Z-score | **MAE: 3.16 pts** · **R²: 0.9332** | Nhúng chung bundle |
+| **Visual Food Classifier (12 món)** | MLP `24 → 48 (ReLU) → 24 (ReLU) → 12 (Softmax)` | 24 đặc trưng HSV + Spatial Plating + Sobel Edge | **Accuracy: 98.12%** · **Macro F1: 98.12%** | `10.86 KB` |
+| **7-Day Weight & Energy Forecaster** | Ridge Regression (`L2 = 1.0`) | 7 biến nhân trắc & tiêu hao TDEE | **MAE: 0.033 kg** · **R²: 0.9926** | Nhúng chung bundle |
+
+---
+
+## Kiến trúc hệ thống
+
+Mỗi tính năng trong `lib/features/<feature>/` tuân thủ nghiêm ngặt 3 tầng **Clean Architecture**: `domain` (Entities, Repository Contracts, Use Cases), `data` (DTOs, Local/Remote DataSources, ML Engine, Repository Implementations) và `presentation` (BLoC/Cubits, Pages, Widgets).
 
 ```mermaid
 graph TD
-    subgraph App["Flutter app"]
-        UI["Pages and widgets"]
-        State["Cubits / Blocs"]
-        Domain["Use cases and entities"]
-        Repos["Repositories"]
+    subgraph App["VKU Healthy Flutter App (Clean Architecture)"]
+        UI["Pages & Adaptive Widgets"]
+        State["Cubits / Blocs (flutter_bloc)"]
+        Domain["Use Cases & Entities (dartz Either)"]
+        Repos["Repository Implementations"]
         UI --> State --> Domain --> Repos
     end
 
-    subgraph Device["On device"]
-        Isar[("Isar: water, sleep, meals, weight, foods, plans")]
-        Drift[("Drift: workouts and GPS tracks")]
-        Cache[("CacheStore and preferences")]
-        Queue["Sync service and pending writes"]
+    subgraph OnDevice["On-Device Storage & Edge ML"]
+        ML["On-Device ML Engine (TFLite / MLP + ML Kit OCR & Barcode)"]
+        Isar[("Isar DB: meals, water, sleep, weight, plans")]
+        Drift[("Drift SQLite: workouts & GPS routes")]
+        Queue["SyncService & PendingWrites Queue"]
     end
 
-    subgraph Cloud["Supabase"]
-        PG[("Postgres with RLS")]
-        RPC["RPCs: scoring, challenges, awards"]
-        Edge["Edge functions: scan-food, vita-chat, generate-diet-plan, send-push, send-email"]
-        LLM["Gemini, with Groq fallback"]
+    subgraph Cloud["Supabase Cloud Backend"]
+        PG[("PostgreSQL + Row Level Security")]
+        RPC["Security Definer RPCs: Arena scoring, challenges"]
+        Edge["Deno Edge Functions: scan-food, vita-chat, diet-plan"]
+        LLM["Gemini Vision/LLM + Groq Fallback + USDA FDC"]
     end
 
+    Repos --> ML
     Repos --> Isar
     Repos --> Drift
-    Repos --> Cache
     Isar --> Queue
     Drift --> Queue
     Queue --> PG
@@ -94,111 +98,60 @@ graph TD
     Repos --> Edge --> LLM
 ```
 
-- **Offline first:** logs are written locally first. `SyncService` uploads them
-  and pulls changes from other devices; writes made offline are queued and
-  replayed in order. Cached server data is shown immediately and refreshed in
-  the background.
-- **Server-side trust:** points, streaks and badges are only ever changed
-  through Postgres functions, never written directly by the client. Inputs are
-  validated in the app and again in the database and edge functions.
-- **AI with guard rails:** edge functions enforce daily quotas and per-minute
-  limits, keep Vita on health topics and never write AI estimates into the
-  shared food catalogue.
+---
 
-## Tech stack
+## Cấu trúc thư mục
 
-| Layer | Technology |
-| :--- | :--- |
-| App | Flutter, Dart 3.12, `flutter_bloc`, `get_it`, `go_router`, `dartz` |
-| Local data | Isar, Drift (SQLite), SharedPreferences, `flutter_secure_storage` |
-| Backend | Supabase: Auth, Postgres with RLS, Storage, Realtime, pg_cron, Edge Functions (Deno) |
-| AI | Google Gemini with Groq fallback, Google ML Kit (barcodes, text recognition) |
-| Maps and sensors | Mapbox Maps SDK, `geolocator`, pedometer, `flutter_blue_plus` |
-| Health | Health Connect (read only) via `health` |
-| Platform | `home_widget`, `flutter_local_notifications`, `flutter_foreground_task`, `quick_actions`, `local_auth` |
-| Monitoring | Firebase Cloud Messaging, Firebase Analytics, Crashlytics |
-| Payments | RevenueCat over Google Play Billing |
-| Releases | GitHub Actions, Shorebird code push, R8 and Dart obfuscation |
-
-## Project structure
-
-```
-vital_up/
+```text
+UngDungDaNenTang/
+├── assets/ml/         # Tệp mô hình .tflite và trọng số mạng nơ-ron nhúng trên thiết bị
+├── ml_training/       # Pipeline Python huấn luyện ML, Jupyter Notebook & biểu đồ Confusion Matrix
 ├── lib/
-│   ├── core/          # theme, widgets, routing, DI, database, sync, utilities
-│   └── features/      # one folder per feature: data / domain / presentation
-├── android/           # native code: widgets, usage stats, UI sounds
+│   ├── core/          # Theme tokens, Adaptive Widgets, GoRouter, GetIt DI, Isar/Drift, SyncService
+│   └── features/      # Các phân hệ Clean Architecture (ml_insights, food_scanner, vita, activity_tracking...)
+├── android/           # Native Kotlin: Home Screen Widgets, Usage Stats, Foreground Service
+├── ios/               # Cấu hình iOS Runner, HealthKit entitlements, PrivacyInfo
 ├── supabase/
-│   ├── migrations/    # schema, RLS policies, RPCs and cron jobs
-│   └── functions/     # edge functions (AI, push, email, billing)
-├── test/              # unit, widget, layout and flow tests (mirrors lib/)
-├── website/           # vitalup.live landing page and legal pages
-└── docs/              # release guide, notes and README screenshots
+│   ├── migrations/    # Schema PostgreSQL, RLS policies, RPCs & pg_cron
+│   └── functions/     # Supabase Edge Functions (TypeScript/Deno)
+└── test/              # Bộ kiểm thử tự động: Unit, Widget, Responsive Layout & Offline Sync Flows
 ```
 
-## Getting started
+---
 
-### Prerequisites
-
-- Flutter (stable) with Dart 3.12 or newer
-- Android Studio or the Android SDK, and a device or emulator
-- A Supabase project, a Mapbox access token and a Google OAuth web client id
-
-### Setup
+## Cài đặt & Chạy dự án
 
 ```bash
-git clone https://github.com/Txtien-225/TTTT.git
-cd TTTT
+git clone https://github.com/meomeohuhu/UngDungDaNenTang.git
+cd UngDungDaNenTang
 flutter pub get
 
-# Configuration is compiled in with envied
-cp .env.example .env        # then fill in the values
-
-# Generates Isar / Drift code and lib/core/config/env.g.dart
+# Tạo file cấu hình môi trường và sinh mã nguồn Isar / Drift / Envied
+cp .env.example .env
 dart run build_runner build --delete-conflicting-outputs
 
+# Chạy ứng dụng
 flutter run
 ```
 
-Run `build_runner` again after every change to `.env`: a normal build does not
-regenerate the config, so the app would keep the old values.
-
-| Variable | Purpose |
-| :--- | :--- |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Supabase project |
-| `MAPBOX_ACCESS_TOKEN` | Workout maps and offline areas |
-| `GOOGLE_WEB_CLIENT_ID` | Google sign-in |
-| `REVENUECAT_GOOGLE_API_KEY` | Optional; enables TTTTup Pro purchases |
-
-### Backend
+### Huấn luyện lại mô hình Machine Learning (Tùy chọn)
 
 ```bash
-supabase db push                      # apply migrations
-supabase functions deploy <name>      # deploy an edge function
+pip install -r ml_training/requirements.txt
+python ml_training/train_vku_ml_models.py
 ```
 
-Edge function secrets (AI provider keys, Resend, FCM, RevenueCat) are set with
-`supabase secrets set`.
+---
 
-### Release build
-
-```bash
-flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
-```
-
-See [`docs/PLAY_STORE_PRE_RELEASE_GUIDE.md`](docs/PLAY_STORE_PRE_RELEASE_GUIDE.md)
-for signing, Play Console declarations and the tagged release workflow.
-
-## Testing
+## Kiểm thử tự động
 
 ```bash
-flutter test                                  # whole suite
-flutter test test/features/<feature>          # one feature
+# Phân tích tĩnh toàn bộ mã nguồn
 dart analyze lib test
+
+# Chạy toàn bộ Unit, Widget, Responsive Layout & On-Device ML Tests
+flutter test
+
+# Kiểm thử riêng phân hệ Machine Learning On-Device
+flutter test test/features/ml_insights
 ```
-
-The suite covers domain rules, repositories, sync against a fake Supabase
-backend, Drift schema migrations and multi-device flows. Layout tests render
-key screens on 360 to 800 dp screens at text sizes up to 1.5x, in light and
-dark themes, and fail on any overflow or cut-off text.
-

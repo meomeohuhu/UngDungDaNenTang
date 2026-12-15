@@ -46,8 +46,8 @@ class VitaRepositoryImpl implements VitaRepository {
     sender: VitaSender.vita,
     sentAt: DateTime.now(),
     text:
-        "Hi, I'm TTTT. Ask me about food, sleep, stress or activity, or "
-        "how to use TTTTup. What's on your mind today?",
+        "Hi, I'm Vita. Ask me about food, sleep, stress or activity, or "
+        "how to use VKU Healthy. What's on your mind today?",
   );
 
   // --- Chat -----------------------------------------------------------------
@@ -174,7 +174,7 @@ class VitaRepositoryImpl implements VitaRepository {
       await _local.writeInsights(_userId, insights);
       return insights;
     } catch (e) {
-      debugPrint('TTTT insights unavailable: $e');
+      debugPrint('Vita insights unavailable: $e');
       return stale;
     }
   }

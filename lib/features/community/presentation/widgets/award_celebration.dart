@@ -92,7 +92,7 @@ class CommunityAwardDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final where = award.communityType == CommunityType.global
-        ? 'everyone on TTTTup'
+        ? 'everyone on VKU Healthy'
         : award.communityName;
     final month = award.periodLabel;
     return Dialog(

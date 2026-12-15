@@ -99,7 +99,7 @@ class _ProPaywallState extends State<ProPaywall> {
   void _report(PurchaseOutcome outcome) {
     switch (outcome) {
       case PurchaseCompleted():
-        showSuccessSnackBar(context, 'Welcome to TTTTup Pro.');
+        showSuccessSnackBar(context, 'Welcome to VKU Healthy Pro.');
         if (widget.popOnSuccess) Navigator.of(context).pop(true);
       case PurchasePending():
         showSuccessSnackBar(
@@ -126,9 +126,9 @@ class _ProPaywallState extends State<ProPaywall> {
               // The page's header already names Pro; the sheet has none.
               title:
                   widget.reason?.title ??
-                  (widget.popOnSuccess ? 'TTTTup Pro' : 'Get more every day'),
+                  (widget.popOnSuccess ? 'VKU Healthy Pro' : 'Get more every day'),
               message: widget.reason == null
-                  ? 'More from TTTT and the food scanner, every day.'
+                  ? 'More from Vita and the food scanner, every day.'
                   : 'They reset at ${quotaResetTime()}. Pro gives you up to '
                         '${widget.reason!.limit.pro} a day.',
             ),
@@ -691,5 +691,5 @@ class ProStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      _ProHero(title: "You're on TTTTup Pro", message: describe(status));
+      _ProHero(title: "You're on VKU Healthy Pro", message: describe(status));
 }

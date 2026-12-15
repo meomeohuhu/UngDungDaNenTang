@@ -41,7 +41,7 @@ export function renderSupportTicket(p: {
     heading: p.subject,
     intro: `From ${strong(escapeHtml(p.user_name || p.user_email))}. Reply to this email to answer them directly.`,
     blocks,
-    reason: "Sent from the TTTTup app's contact form to the support desk.",
+    reason: "Sent from the VKU Healthy app's contact form to the support desk.",
   });
 }
 
@@ -55,7 +55,7 @@ export function renderSupportConfirmation(p: {
   const name = p.user_name ? `, ${escapeHtml(p.user_name)}` : "";
   return renderEmail({
     preheader: "Thanks for writing in. We usually reply within 24 hours.",
-    eyebrow: "TTTTup support",
+    eyebrow: "VKU Healthy support",
     heading: "We received your request",
     intro: `Thanks for writing in${name}. We usually reply within 24 hours.`,
     blocks: [
@@ -66,7 +66,7 @@ export function renderSupportConfirmation(p: {
       block.quote(p.description, "Your message"),
     ],
     closing: "Want to add details or screenshots? Just reply to this email.",
-    reason: "You received this because you contacted TTTTup support.",
+    reason: "You received this because you contacted VKU Healthy support.",
   });
 }
 
@@ -93,7 +93,7 @@ export function renderDeletionAdmin(p: {
       block.quote(p.description, "Notes"),
     ],
     closing: "Reply to this email to reach the requester.",
-    reason: "Sent to the TTTTup privacy desk.",
+    reason: "Sent to the VKU Healthy privacy desk.",
   });
 }
 

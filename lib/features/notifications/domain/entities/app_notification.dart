@@ -19,7 +19,7 @@ enum NotificationType {
   /// A friend won a medal or trophy (route: friends, to cheer them).
   friendAward('friend_award'),
 
-  /// Sent by the TTTTup team (app news, tips, reminders).
+  /// Sent by the VKU Healthy team (app news, tips, reminders).
   announcement('announcement');
 
   final String code;

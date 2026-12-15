@@ -227,7 +227,7 @@ class _WorkoutTimerViewState extends State<_WorkoutTimerView> {
       title: 'Your timer, always at hand',
       message:
           'See the time and pause or resume from your notifications, '
-          'even with TTTTup closed.',
+          'even with VKU Healthy closed.',
       onceKey: 'workout_timer',
     ),
   );

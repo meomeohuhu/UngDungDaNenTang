@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Whether the signed-in user has TTTTup Pro, and the plan's details when
+/// Whether the signed-in user has VKU Healthy Pro, and the plan's details when
 /// the store reported them (the server only knows yes / no and the end).
 class ProStatus extends Equatable {
   final bool isPro;

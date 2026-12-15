@@ -1,4 +1,4 @@
-// TTTTup website: theme, navigation, scroll effects. No dependencies.
+// VKU Healthy website: theme, navigation, scroll effects. No dependencies.
 (function () {
   'use strict';
   var root = document.documentElement;

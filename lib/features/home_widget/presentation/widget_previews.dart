@@ -553,7 +553,7 @@ class MetricsWidgetPreview extends StatelessWidget {
                 Expanded(
                   child: _Action(
                     null,
-                    'Ask TTTT',
+                    'Ask Vita',
                     svgAsset: 'assets/icons/nav/vita.svg',
                   ),
                 ),
@@ -803,7 +803,7 @@ class ShortcutsWidgetPreview extends StatelessWidget {
       'Workout',
       AppColors.trackActivity,
     ),
-    (null, 'assets/icons/nav/vita.svg', 'TTTT', AppColors.trackMood),
+    (null, 'assets/icons/nav/vita.svg', 'Vita', AppColors.trackMood),
   ];
 
   @override
@@ -852,7 +852,7 @@ class SignedOutPreview extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _Text('TTTTup', _t(context, 14, weight: FontWeight.w600)),
+              _Text('VKU Healthy', _t(context, 14, weight: FontWeight.w600)),
               const SizedBox(height: 2),
               _Text(
                 'Sign in to see your day',

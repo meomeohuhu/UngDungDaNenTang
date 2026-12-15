@@ -290,7 +290,7 @@ void main() {
       await tester.tap(find.text('Subscribe'));
       await settle(tester);
       expect(repo.purchased, [_monthly.id]);
-      expect(find.text("You're on TTTTup Pro"), findsOneWidget);
+      expect(find.text("You're on VKU Healthy Pro"), findsOneWidget);
     });
 
     testWidgets('limit reason in the sheet header', (tester) async {
@@ -344,7 +344,7 @@ void main() {
           textScale: kMaxTextScale,
         );
         expect(
-          find.text("You're on TTTTup Pro"),
+          find.text("You're on VKU Healthy Pro"),
           pro ? findsOneWidget : findsNothing,
         );
         expect(takeAllExceptions(tester), isEmpty);

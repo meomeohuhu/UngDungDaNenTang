@@ -232,7 +232,7 @@ class _HealthReportPageState extends State<HealthReportPage> {
   }
 }
 
-/// "For Tarun · 19 Sep – 18 Oct": who and which days the report covers.
+/// "For Thinh · 19 Sep – 18 Oct": who and which days the report covers.
 class _PeriodLine extends StatelessWidget {
   final int days;
   final String? name;

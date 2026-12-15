@@ -8,10 +8,10 @@ const List<FaqItem> kFaqDatabase = [
   FaqItem(
     id: 'gs_1',
     category: FaqCategory.gettingStarted,
-    question: 'What is TTTTup?',
+    question: 'What is VKU Healthy?',
     answer:
-        'TTTTup tracks your food, water, sleep, activity, weight, mood and '
-        'screen time in one place. TTTT, the AI coach, gives tips from what '
+        'VKU Healthy tracks your food, water, sleep, activity, weight, mood and '
+        'screen time in one place. Vita, the AI coach, gives tips from what '
         'you log, and Arena adds points, streaks and challenges. Your logs '
         'are saved on your phone and backed up to your account.',
     tags: ['overview', 'about', 'basics', 'start', 'new'],
@@ -31,11 +31,11 @@ const List<FaqItem> kFaqDatabase = [
   FaqItem(
     id: 'gs_3',
     category: FaqCategory.gettingStarted,
-    question: 'What can TTTT do, and what does it see?',
+    question: 'What can Vita do, and what does it see?',
     answer:
-        'TTTT is the AI coach in the TTTT tab. Ask it about food, sleep, '
+        'Vita is the AI coach in the Vita tab. Ask it about food, sleep, '
         'stress, activity or how to use the app.\n'
-        '• TTTT sees nothing until you agree, and Health Connect or Apple '
+        '• Vita sees nothing until you agree, and Health Connect or Apple '
         'Health readings only if you allow them.\n'
         '• Change this any time in Settings > Privacy & security > AI coach '
         'data.\n'
@@ -43,6 +43,21 @@ const List<FaqItem> kFaqDatabase = [
     tags: ['vita', 'ai', 'coach', 'chat', 'assistant', 'insights', 'limit'],
     actionLabel: 'AI coach data',
     actionRoute: 'ai-coach-data',
+  ),
+  FaqItem(
+    id: 'gs_4',
+    category: FaqCategory.gettingStarted,
+    question: 'How does on-device machine learning work offline?',
+    answer:
+        'Open Vita > ML health lab to run bundled neural models directly on '
+        'your phone with no internet connection.\n'
+        '• Health ML predicts your daily readiness score, burnout risk band '
+        'and 7-day weight trend from your local logs.\n'
+        '• Food ML classifies meal photos offline and estimates macros when '
+        'you have no signal.',
+    tags: ['machine learning', 'tflite', 'offline', 'readiness', 'neural'],
+    actionLabel: 'ML health lab',
+    actionRoute: 'ml-insights',
   ),
 
   // Activity & workouts
@@ -148,8 +163,8 @@ const List<FaqItem> kFaqDatabase = [
     category: FaqCategory.nutrition,
     question: 'How do diet plans work?',
     answer:
-        'TTTT can make a day of meals from your goal, diet type and '
-        'allergies, or you can set your own targets. Ask TTTT in chat to '
+        'Vita can make a day of meals from your goal, diet type and '
+        'allergies, or you can set your own targets. Ask Vita in chat to '
         'swap a dish or change a meal.\n'
         '• Free accounts can make 3 AI plans a day, Pro 20.',
     tags: ['diet plan', 'meal plan', 'recipe', 'vegetarian', 'vegan'],
@@ -168,7 +183,7 @@ const List<FaqItem> kFaqDatabase = [
         'whole night.\n'
         "• Tap Going to bed at night and I'm up in the morning to time it "
         'for you.\n'
-        '• TTTTup can estimate last night from when your screen was off. '
+        '• VKU Healthy can estimate last night from when your screen was off. '
         'Review it to confirm or adjust.',
     tags: ['sleep', 'bedtime', 'wake', 'dial', 'estimate', 'night'],
     actionLabel: 'Sleep history',
@@ -193,10 +208,10 @@ const List<FaqItem> kFaqDatabase = [
     category: FaqCategory.screenTime,
     question: 'Why is my screen time empty?',
     answer:
-        'Screen time needs Usage Access: allow TTTTup when the Screen time '
+        'Screen time needs Usage Access: allow VKU Healthy when the Screen time '
         'card asks, or in your phone settings under Usage access.\n'
         '• Set a daily limit on the screen time page.\n'
-        '• Android keeps about 10 days of usage, so TTTTup saves each day '
+        '• Android keeps about 10 days of usage, so VKU Healthy saves each day '
         'to show your longer history.',
     tags: ['screen time', 'usage access', 'permission', 'phone', 'empty'],
     actionLabel: 'Screen time',
@@ -211,7 +226,7 @@ const List<FaqItem> kFaqDatabase = [
     answer:
         '• Android needs the Health Connect app; on iPhone, Apple Health is '
         'built in. Then open Settings > Connected > Health sync.\n'
-        '• Turn it on and allow the data you want to share. TTTTup only '
+        '• Turn it on and allow the data you want to share. VKU Healthy only '
         'reads it.\n'
         '• Weight, workouts and sleep come in when you open the app, at most '
         'once an hour.\n'
@@ -283,7 +298,7 @@ const List<FaqItem> kFaqDatabase = [
         'Reminders.\n'
         '• A reminder skips itself when you have already logged that habit '
         'today.\n'
-        "• Not getting any? Check that notifications for TTTTup are on in "
+        "• Not getting any? Check that notifications for VKU Healthy are on in "
         "your phone's settings.",
     tags: ['reminder', 'notification', 'alert', 'alarm', 'push'],
     actionLabel: 'Open reminders',
@@ -295,7 +310,7 @@ const List<FaqItem> kFaqDatabase = [
     question: 'How do I add a home screen widget?',
     answer:
         "Touch and hold an empty spot on your phone's home screen, choose "
-        'Widgets, then TTTTup. There are Today, My metrics, Water, Mood and '
+        'Widgets, then VKU Healthy. There are Today, My metrics, Water, Mood and '
         'Shortcuts widgets (Android).',
     tags: ['widget', 'home screen', 'shortcut'],
     actionLabel: 'See widgets',
@@ -304,16 +319,16 @@ const List<FaqItem> kFaqDatabase = [
   FaqItem(
     id: 'app_3',
     category: FaqCategory.app,
-    question: 'What does TTTTup Pro add?',
+    question: 'What does VKU Healthy Pro add?',
     answer:
-        'Pro raises the daily AI limits: photo scans, TTTT chats and diet '
+        'Pro raises the daily AI limits: photo scans, Vita chats and diet '
         'plans. Tracking, trends, reports, sync and Arena stay free.\n'
         '• Manage, cancel or ask for a refund in Google Play > Payments & '
         'subscriptions.\n'
-        '• Bought Pro on another phone? Open TTTTup Pro and tap Restore '
+        '• Bought Pro on another phone? Open VKU Healthy Pro and tap Restore '
         'purchases.',
     tags: ['pro', 'premium', 'subscription', 'cancel', 'refund', 'price'],
-    actionLabel: 'TTTTup Pro',
+    actionLabel: 'VKU Healthy Pro',
     actionRoute: 'vitalup-pro',
   ),
   FaqItem(
@@ -335,7 +350,7 @@ const List<FaqItem> kFaqDatabase = [
     question: 'Is my health data private?',
     answer:
         'Your logs are saved on your phone and backed up to your own '
-        'account. Other people never see them. TTTT uses them only after you '
+        'account. Other people never see them. Vita uses them only after you '
         'agree, and you can turn off usage analytics in Settings > Privacy & '
         'security.',
     tags: ['privacy', 'data', 'security', 'analytics', 'offline'],

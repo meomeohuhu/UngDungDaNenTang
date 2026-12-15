@@ -43,7 +43,7 @@ const List<FeatureTip> featureTips = [
     id: 'home_widgets',
     title: 'Your day at a glance',
     body:
-        'Add a TTTTup widget to see water, steps and sleep on your home '
+        'Add a VKU Healthy widget to see water, steps and sleep on your home '
         'screen.',
     route: 'home-widgets',
     usedRoutes: {'home-widgets', 'custom-widget-builder'},
@@ -53,7 +53,7 @@ const List<FeatureTip> featureTips = [
     id: 'launcher_shortcuts',
     title: 'One tap faster',
     body:
-        'Long-press the TTTTup icon to start a workout, scan food or log '
+        'Long-press the VKU Healthy icon to start a workout, scan food or log '
         'water.',
     iconAsset: 'assets/icons/ui/flash.svg',
   ),
@@ -71,7 +71,7 @@ const List<FeatureTip> featureTips = [
     id: 'diet_plan',
     title: 'Meals that fit your goal',
     body:
-        'TTTT can plan a day of meals around your goal and the foods you '
+        'Vita can plan a day of meals around your goal and the foods you '
         'like.',
     route: 'vita-diet-plan',
     usedRoutes: {
@@ -85,7 +85,7 @@ const List<FeatureTip> featureTips = [
   FeatureTip(
     id: 'stress_guide',
     title: 'Take a breather',
-    body: "TTTT's stress guide has quick ways to unwind after a long day.",
+    body: "Vita's stress guide has quick ways to unwind after a long day.",
     route: 'vita-stress',
     usedRoutes: {'vita-stress', 'stress-trends'},
     iconAsset: 'assets/icons/vita/vita_person_tai_chi.svg',

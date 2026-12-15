@@ -1,14 +1,14 @@
-# Resend Integration Guide for TTTTup
+# Resend Integration Guide for VKU Healthy
 
 This guide explains how to connect your **Resend** account to send all autonomous emails (sign-up OTPs, password recovery OTPs, notifications, and announcements) from:
-- **Sender:** `TTTTup <noreply@vitalup.live>`
+- **Sender:** `VKU Healthy <noreply@vitalup.live>`
 - **Reply-To:** `support@vitalup.live`
 
 ---
 
 ## 🚀 Part 1: Connect Resend to Supabase Auth (Zero-Code SMTP for OTPs)
 
-Since authentication and OTP generation in TTTTup are handled by Supabase Auth (`signUp`, `verifyOTP`, `resetPasswordForEmail`), the simplest and recommended way to route all auth OTP emails through Resend is via **Supabase Custom SMTP**:
+Since authentication and OTP generation in VKU Healthy are handled by Supabase Auth (`signUp`, `verifyOTP`, `resetPasswordForEmail`), the simplest and recommended way to route all auth OTP emails through Resend is via **Supabase Custom SMTP**:
 
 ### Step-by-Step in Supabase Dashboard:
 1. Open your [Supabase Dashboard](https://supabase.com/dashboard/project/iqjcfouglglncgvzmdxo).
@@ -16,7 +16,7 @@ Since authentication and OTP generation in TTTTup are handled by Supabase Auth (
 3. Toggle **Enable Custom SMTP** to **ON**.
 4. Fill in the Resend SMTP credentials:
    - **Sender email:** `noreply@vitalup.live`
-   - **Sender name:** `TTTTup`
+   - **Sender name:** `VKU Healthy`
    - **Host:** `smtp.resend.com`
    - **Port:** `465` (SSL) or `587` (TLS)
    - **Username:** `resend`
@@ -26,17 +26,17 @@ Since authentication and OTP generation in TTTTup are handled by Supabase Auth (
 ### Customize the OTP Email Templates:
 1. In the Supabase dashboard on the left menu, go to **Authentication** &rarr; **Email Templates**.
 2. Click **Confirm signup** (Registration OTP):
-   - **Subject:** `Your TTTTup verification code is {{ .Token }}`
+   - **Subject:** `Your VKU Healthy verification code is {{ .Token }}`
    - **Body:**
      ```html
-     <h2>Welcome to TTTTup!</h2>
+     <h2>Welcome to VKU Healthy!</h2>
      <p>Your 6-digit verification code is:</p>
      <h1 style="letter-spacing: 6px; color: #38BDF8;">{{ .Token }}</h1>
      <p>This code will expire in 10 minutes.</p>
      <p>Reply to this email if you need assistance at support@vitalup.live.</p>
      ```
 3. Click **Reset password** (Password recovery OTP):
-   - **Subject:** `Reset your TTTTup password: {{ .Token }}`
+   - **Subject:** `Reset your VKU Healthy password: {{ .Token }}`
    - **Body:**
      ```html
      <h2>Reset Your Password</h2>
@@ -51,7 +51,7 @@ Since authentication and OTP generation in TTTTup are handled by Supabase Auth (
 
 ## ⚡ Part 2: Deploy the `send-email` Edge Function (For Notifications & Announcements)
 
-We created a dedicated Edge Function at [`supabase/functions/send-email/index.ts`](file:///d:/Users/Tarun/FlutterProjects/vital_up/supabase/functions/send-email/index.ts) that calls Resend REST API directly with `from: "TTTTup <noreply@vitalup.live>"` and `reply_to: "support@vitalup.live"`.
+We created a dedicated Edge Function at [`supabase/functions/send-email/index.ts`](supabase/functions/send-email/index.ts) that calls Resend REST API directly with `from: "VKU Healthy <noreply@vitalup.live>"` and `reply_to: "support@vitalup.live"`.
 
 ### 1. Set the Resend Secret in Supabase:
 From your terminal:
@@ -68,7 +68,7 @@ npx supabase functions deploy send-email --no-verify-jwt
 
 ## 📱 Part 3: Using `EmailService` in the Flutter App
 
-An `EmailService` has been registered in the dependency injection container ([`lib/core/services/email_service.dart`](file:///d:/Users/Tarun/FlutterProjects/vital_up/lib/core/services/email_service.dart)).
+An `EmailService` has been registered in the dependency injection container ([`lib/core/services/email_service.dart`](lib/core/services/email_service.dart)).
 
 ### Usage Examples:
 
@@ -82,7 +82,7 @@ final emailService = sl<EmailService>();
 await emailService.sendAnnouncement(
   to: ['user@example.com'],
   title: 'Exciting New Update!',
-  message: 'TTTTup v1.1 is now live with enhanced workout coaching!',
+  message: 'VKU Healthy v1.1 is now live with enhanced workout coaching!',
 );
 
 // 2. Send a notification
@@ -112,6 +112,6 @@ When a support ticket is submitted:
 2. **Confirmation Sent to User:** The user receives a branded receipt email acknowledging the ticket with their details and advice that the team will respond within 24 hours.
 
 All emails automatically dispatch with:
-- **From:** `TTTTup <noreply@vitalup.live>`
+- **From:** `VKU Healthy <noreply@vitalup.live>`
 - **Reply-To:** `support@vitalup.live` (or user's email on incoming tickets)
 - Dark-mode responsive email template with official light logo and Cyan accents

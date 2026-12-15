@@ -9,7 +9,7 @@ export 'package:vital_up/core/theme/app_dimens.dart';
 export 'package:vital_up/core/theme/app_text_styles.dart';
 export 'package:vital_up/core/theme/theme_context.dart';
 
-/// Custom theme extension for TTTTup brand colours that are not part of the
+/// Custom theme extension for VKU Healthy brand colours that are not part of the
 /// standard Material [ColorScheme]. Access with `context.vColors`.
 class VitalUpColors extends ThemeExtension<VitalUpColors> {
   final Color? header;

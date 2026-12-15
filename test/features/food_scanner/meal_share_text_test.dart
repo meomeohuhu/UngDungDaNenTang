@@ -14,7 +14,7 @@ void main() {
         text,
         'Lunch: Dal tadka, Rice\n'
         '620 kcal · Protein 22 g · Carbs 90 g · Fat 18 g\n'
-        'Tracked with TTTTup',
+        'Tracked with VKU Healthy',
       );
     });
 
@@ -25,7 +25,7 @@ void main() {
         calories: 95,
         macros: [('Protein', 0), ('Carbs', 25)],
       );
-      expect(text, 'Snack: Apple\n95 kcal · Carbs 25 g\nTracked with TTTTup');
+      expect(text, 'Snack: Apple\n95 kcal · Carbs 25 g\nTracked with VKU Healthy');
     });
 
     test('falls back to the meal label and never shows negative calories', () {
@@ -34,7 +34,7 @@ void main() {
         dishNames: const [],
         calories: -5,
       );
-      expect(text, 'Dinner\n0 kcal\nTracked with TTTTup');
+      expect(text, 'Dinner\n0 kcal\nTracked with VKU Healthy');
     });
   });
 }

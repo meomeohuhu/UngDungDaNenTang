@@ -52,7 +52,7 @@ class MainActivity : FlutterFragmentActivity() {
             }
             method.invoke(null, *args.toTypedArray())
         } catch (e: Throwable) {
-            Log.w("TTTTup", "Couldn't turn off Mapbox telemetry: ${e.javaClass.simpleName}")
+            Log.w("VKU Healthy", "Couldn't turn off Mapbox telemetry: ${e.javaClass.simpleName}")
         }
     }
 

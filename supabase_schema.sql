@@ -1,4 +1,4 @@
--- Supabase Schema for TTTTup
+-- Supabase Schema for VKU Healthy
 
 -- 1. Create a table for public profiles
 CREATE TABLE public.profiles (

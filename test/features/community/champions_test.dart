@@ -150,7 +150,7 @@ void main() {
         await tester.pump();
         expect(find.text('Champions'), findsOneWidget);
         expect(find.text('Last week'), findsOneWidget);
-        expect(find.text('Everyone on TTTTup'), findsOneWidget);
+        expect(find.text('Everyone on VKU Healthy'), findsOneWidget);
         expect(find.text('Bengaluru'), findsOneWidget);
         // The winner, and your own place when you placed.
         expect(
@@ -163,7 +163,7 @@ void main() {
         expect(takeAllExceptions(tester), isEmpty);
         expect(truncatedTexts(tester), isEmpty);
 
-        await tester.tap(find.text('Everyone on TTTTup'));
+        await tester.tap(find.text('Everyone on VKU Healthy'));
         expect(opened?.id, 'g');
 
         await tester.tap(find.text('Last month'));

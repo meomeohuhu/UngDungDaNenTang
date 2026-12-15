@@ -10,7 +10,7 @@ import 'package:vital_up/features/subscription/domain/repositories/subscription_
 import 'package:vital_up/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:vital_up/features/subscription/presentation/widgets/pro_paywall.dart';
 
-/// Profile > TTTTup Pro: the plan for Pro users (renewal, manage,
+/// Profile > VKU Healthy Pro: the plan for Pro users (renewal, manage,
 /// restore), the paywall for everyone else.
 class ProPage extends StatefulWidget {
   const ProPage({super.key});
@@ -44,7 +44,7 @@ class _ProPageState extends State<ProPage> {
     return BlocBuilder<SubscriptionCubit, SubscriptionState>(
       builder: (context, state) {
         return AppScaffold(
-          header: const AppPageHeader(title: 'TTTTup Pro'),
+          header: const AppPageHeader(title: 'VKU Healthy Pro'),
           onRefresh: () =>
               context.read<SubscriptionCubit>().refresh(force: true),
           body: state.isPro

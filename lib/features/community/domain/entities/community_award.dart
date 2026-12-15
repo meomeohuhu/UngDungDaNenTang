@@ -336,7 +336,7 @@ class AwardWinner extends Equatable {
   factory AwardWinner.fromJson(Map<String, dynamic> json) => AwardWinner(
     place: (json['place'] as num).toInt(),
     userId: json['user_id'] as String,
-    username: json['username'] as String? ?? 'TTTTup user',
+    username: json['username'] as String? ?? 'VKU Healthy user',
     displayName: json['display_name'] as String?,
     avatarUrl: json['avatar_url'] as String?,
     points: (json['points'] as num?)?.toInt() ?? 0,

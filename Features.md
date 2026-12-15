@@ -1,117 +1,47 @@
-# **TTTTup**
+# VKU Healthy — Tổng quan Tính năng & Kiến trúc
 
-## **Overview**
+## Giới thiệu
+**VKU Healthy** là ứng dụng theo dõi sức khỏe và thể chất đa nền tảng (Cross-Platform Flutter) theo triết lý **Offline-First**, tích hợp **On-Device Machine Learning (TFLite / Neural Network)**, **Google ML Kit** và trợ lý sức khỏe thông minh **Vita AI**.
 
- TTTTup is a comprehensive health and wellness platform that helps users build sustainable habits through activity tracking, nutrition logging, mindful routines, and personalised coaching. It combines real-time data with manual entries, smart reminders, and an AI-powered health coach to deliver tailored insights and motivation. With features like steps, sleep, hydration, meditation, and calorie tracking integrated into a unified dashboard, users can easily monitor their overall well-being. Streaks, challenges, and community features further encourage consistency, helping users stay engaged and committed to their long-term health goals.
+Ứng dụng hỗ trợ sinh viên và người dùng theo dõi toàn diện vận động (GPS & Timer), dinh dưỡng (nhận diện món ăn bằng AI & On-Device ML, quét mã vạch, OCR nhãn dinh dưỡng), lượng nước uống, giấc ngủ, cân nặng, thời gian sử dụng màn hình và mức độ căng thẳng (Stress).
 
-## **Features**
+---
 
-1. Authentication & Security  
-* OAuth login and sign-up  
-* Secure token‑based session handling  
-2. Profile Creation  
-* Users can create and edit profiles 
+## Các nhóm tính năng cốt lõi
 
-3. ## Activity & health tracking
+### 1. Xác thực & Bảo mật (Auth & Security)
+- Đăng nhập bằng Email/Username, xác thực OTP, đăng nhập Google OAuth.
+- Lưu phiên đăng nhập mã hóa phần cứng (`SecureSessionStorage` / Keystore), khóa ứng dụng sinh trắc học (Vân tay / Face ID) kèm cờ chống chụp màn hình `FLAG_SECURE`.
+- Phân quyền dữ liệu chặt chẽ với Supabase Row Level Security (RLS).
 
-* ## Steps tracking   Tracks the user’s daily step count, distance covered, and overall activity level.
+### 2. Theo dõi Vận động & Sức khỏe (Activity & Health Tracking)
+- **GPS Workouts:** Đi bộ, chạy bộ, đạp xe, leo núi với bản đồ Mapbox (hỗ trợ tải bản đồ ngoại tuyến), huấn luyện viên giọng nói (TTS) và kết nối cảm biến nhịp tim BLE.
+- **Timed Workouts:** Gym, Yoga, HIIT, Bơi lội với bộ đếm thời gian chạy nền (`ForegroundService`).
+- **Dinh dưỡng & Quét thực phẩm:**
+  - Quét ảnh món ăn qua Cloud AI (Gemini + Groq fallback) đối chiếu CSDL dinh dưỡng chuẩn USDA FoodData Central.
+  - **On-Device ML Food Classifier (TFLite):** Phân loại món ăn & ước tính dinh dưỡng trực tiếp trên thiết bị ngay cả khi mất mạng (100% Offline).
+  - Quét mã vạch (Google ML Kit Barcode + Open Food Facts) và đọc bảng thành phần dinh dưỡng (Google ML Kit Text Recognition OCR).
+- **Nước uống, Giấc ngủ, Cân nặng & Screen Time:** Ghi nhận nhanh một chạm, tự động ước tính giấc ngủ, đồng bộ hai chiều với Google Health Connect / Apple Health.
 
-* Heart rate tracking  
-  Monitors the user’s heart rate over time and highlights trends in resting and active heart rates.  
-* Sleep data  
-  Records sleep duration and basic sleep patterns such as total sleep time per day.  
-* Walking tracker  
-  Log dedicated walking sessions with details such as duration, distance, and pace.  
-* Phone screen tracking  
-  Tracks daily screen usage time.  
-* Calorie tracking  
-  Records calories consumed per day using the food scanner.  
-* Nutrition/food tracking  
-  Maintains a daily log of meals, snacks, and basic nutritional information (e.g., calories).  
-* Water intake tracking  
-  Keeps a record of the amount of water the user drinks each day and compares it to a daily goal.  
-4. Streaks & Challenges
+### 3. Machine Learning On-Device & Vita AI Coach
+- **ML Health Lab (On-Device Neural Network / TFLite):**
+  - Dự đoán **Chỉ số Sẵn sàng & Phục hồi cơ thể (Readiness & Recovery Score)**, **Phân loại nguy cơ Stress/Burnout** từ đa biến sinh học (giấc ngủ, vận động, nước uống, calo, thời gian màn hình) chạy trực tiếp trên thiết bị dưới 5ms, không cần Internet.
+  - **Dự báo xu hướng Cân nặng & Cân bằng Năng lượng 7 ngày tới** bằng mô hình hồi quy học máy trên chuỗi dữ liệu nhật ký người dùng.
+  - **Phân loại thực phẩm trực tiếp trên thiết bị (On-Device Visual Food Classifier)** từ đặc trưng ảnh không gian màu & kết cấu.
+- **Vita AI Coach:** Tư vấn sức khỏe cá nhân hóa, phân tích tổng hợp và lập thực đơn dinh dưỡng tự động có món thay thế.
 
-                       Streaks
+### 4. Đồng bộ Ngoại tuyến (Offline-First Sync)
+- Lưu trữ cục bộ tốc độ cao với **Isar** (nhật ký dinh dưỡng, nước, ngủ, cân nặng, thực đơn) và **Drift / SQLite** (phiên tập luyện & tọa độ GPS).
+- Hàng đợi `PendingWrites` và `SyncService` tự động đồng bộ tăng dần theo con trỏ `(updated_at, id)` và giải quyết xung đột đa thiết bị khi có mạng trở lại.
 
-* Tracks continuous days where the user meets a certain goal
+### 5. Arena & Gamification
+- Hệ thống điểm thưởng, 20 cấp độ, chuỗi ngày liên tiếp (Streaks) kèm ngày nghỉ bảo vệ chuỗi, 32 huy hiệu 3D, thử thách bạn bè và bảng xếp hạng cộng đồng xử lý chống gian lận từ phía Server (Postgres RPC).
 
-                       Personal Challenges
+---
 
-* Built‑in challenge templates such as: “21‑Day Water Habit” \- meet water goal daily.  
-* The user can create custom challenges.
-
-      4\. Push Notifications
-
-* ##### Daily reminders for hydration, steps, meditation, meals and streak alerts
-
-       5\. Health Dashboard
-
-* Daily and weekly cards with key stats: steps, calories, water, sleep, meditation time, screen time, and challenge progress.  
-  * Weekly/monthly summaries
-
-        6\. Health notebook
-
-* Users can store their medical reports
-
-       7\. Health AI coach
-
-* AI-driven lifestyle recommendations based on user data.
-
-      8\. Connect with friends
-
-* Check your progress and share your report with your friends, such as step tracking, sleep data, etc.
-
-
-     9\. Take live sessions with health coaches
-
-* Book 1:1 sessions with certified coaches, with in-app payments.
-
-    
-
-
-  **Additional Features**
-
-* ###  Blood Oxygen (SpO₂) Tracking
-
-* ###  Stress Detection
-
-* ###  Exercise Music Collection
-
-*  Live Events hosting  
-* AI Health Coach (Pro) — It will use user history to make grounded suggestions, plan micro-goals, and produce weekly action plans.   
-* Share selected health metrics with family and friends.  
-* Team / Corporate Dashboards to view selected health metrics of team members.
-
-
-  **Future Enhancements**
-
-* AI-based Personalised Health Predictions, Smart Meal Suggestions using ML-based food classification.  
-* Advanced Workout Recognition using sensors  
-* Voice Assistant Integration for reminders and health queries.  
-* Full Social Community Feed with posts, reactions, and health challenges.  
-* Adding a payment gateway in AI Health Coach Pro.  
-* Exportable Clinician-Grade Reports — customizable PDF/CSV exports (weekly/monthly) with charts.  
-* Integration with apps like Fitbit, Garmin, Oura, Withings, etc.  
-* FHIR-compatible Medical Reports & Export.
-
-           **TechStack**
-
-**Frontend**: **Android** serves as an ideal frontend platform for mobile applications, offering a versatile and user-friendly interface for interacting with app backends and services. It handles the interface UI and UX, allowing users to interact with apps.
-
-**Backend Spring Boot** functions as the core backend framework, providing a robust, scalable, and secure infrastructure for all application logic and data handling. Built on top of the Spring ecosystem, it simplifies backend development through auto-configuration and modular architecture. 
-
-**Team Members** 
-
-**Vedanshi**: Designer (UI/UX) 
-
-**Monu Chaudhary**: Backend (Spring Boot) 
-
-**Somil Jain**: Backend (Spring Boot) 
-
-**Tarun**: Frontend (Android) 
-
-**Siddhi**: Frontend (Android) 
-
-**We are thankful to SI for considering us for this specific task.** 
-
+## Công nghệ sử dụng (Tech Stack)
+- **Frontend:** Flutter (Dart 3.12), Clean Architecture (`data` / `domain` / `presentation`), `flutter_bloc` (BLoC/Cubit), `get_it`, `go_router`, `dartz`.
+- **On-Device AI & ML:** Mô hình TFLite & Dart Neural Inference Engine (`ml_training/` Python TensorFlow/Scikit-learn pipeline), Google ML Kit (Barcode Scanning, Text Recognition OCR).
+- **Cloud AI & Backend:** Supabase (Auth, PostgreSQL + RLS, Edge Functions Deno/TypeScript, Storage, Realtime, `pg_cron`), Google Gemini & Groq Vision/LLM, USDA FoodData Central.
+- **Local Storage:** Isar Database, Drift (SQLite), SharedPreferences, Flutter Secure Storage.
+- **CI/CD & Testing:** GitHub Actions Automated Lint, Unit/Widget/Flow Tests & Release APK Build.

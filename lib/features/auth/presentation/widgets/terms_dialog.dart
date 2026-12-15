@@ -19,18 +19,18 @@ class TermsAndConditionsDialog extends StatelessWidget {
   });
 
   static const List<String> _terms = [
-    'TTTTup is designed to support general health, wellness, and activity tracking, not medical care.',
+    'VKU Healthy is designed to support general health, wellness, and activity tracking, not medical care.',
     'The app does not replace professional medical advice, diagnosis, or treatment.',
     'Always consult a qualified healthcare provider before making health or fitness decisions.',
-    'You must be legally eligible to use TTTTup and provide accurate, current information.',
+    'You must be legally eligible to use VKU Healthy and provide accurate, current information.',
     'You are responsible for safeguarding your account and all activity under it.',
     'Health data you enter is used to personalize insights and improve your experience.',
-    'TTTTup is not liable for any loss or damages arising from use of the app.',
-    'You retain ownership of your data while granting TTTTup permission to process it.',
+    'VKU Healthy is not liable for any loss or damages arising from use of the app.',
+    'You retain ownership of your data while granting VKU Healthy permission to process it.',
     'Data is handled in accordance with our Privacy Policy and applicable laws.',
-    'TTTTup may update features or suspend access for misuse or policy violations.',
+    'VKU Healthy may update features or suspend access for misuse or policy violations.',
     'The app is provided "as is" without guarantees of accuracy or availability.',
-    'TTTTup provides wellness insights based on user-submitted data and does not guarantee accuracy or outcomes.',
+    'VKU Healthy provides wellness insights based on user-submitted data and does not guarantee accuracy or outcomes.',
     'The app\'s features may evolve, be modified, or discontinued without prior notice.',
     'Users may not copy, distribute, or exploit any part of the app without written consent.',
   ];

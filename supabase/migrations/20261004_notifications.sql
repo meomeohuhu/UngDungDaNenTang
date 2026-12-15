@@ -120,7 +120,7 @@ STABLE
 SECURITY DEFINER
 SET search_path = public
 AS $$
-  SELECT jsonb_build_object('username', COALESCE(p.username, 'TTTTup user'), 'avatar_url', p.avatar_url)
+  SELECT jsonb_build_object('username', COALESCE(p.username, 'VKU Healthy user'), 'avatar_url', p.avatar_url)
   FROM profiles p WHERE p.id = p_user;
 $$;
 

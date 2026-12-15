@@ -46,6 +46,13 @@ import 'package:vital_up/features/vita/data/services/health_vitals_service.dart'
 import 'package:vital_up/features/vita/data/services/vita_ai_consent.dart';
 import 'package:vital_up/features/vita/domain/repositories/vita_repository.dart';
 import 'package:vital_up/features/vita/presentation/cubit/vita_chat_cubit.dart';
+import 'package:vital_up/features/ml_insights/data/datasources/ml_model_asset_loader.dart';
+import 'package:vital_up/features/ml_insights/data/repositories/on_device_ml_repository_impl.dart';
+import 'package:vital_up/features/ml_insights/data/services/on_device_food_classifier_adapter.dart';
+import 'package:vital_up/features/ml_insights/domain/repositories/on_device_ml_repository.dart';
+import 'package:vital_up/features/ml_insights/domain/usecases/classify_food_on_device.dart';
+import 'package:vital_up/features/ml_insights/domain/usecases/predict_health_readiness.dart';
+import 'package:vital_up/features/ml_insights/presentation/cubit/ml_insights_cubit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vital_up/features/dashboard/data/services/screen_time_service.dart'
     as vital_up_dashboard;
@@ -324,12 +331,28 @@ Future<void> initDependencies() async {
     ),
   );
 
+  // On-device Machine Learning (TFLite / Dart Neural Inference Engine)
+  sl.registerLazySingleton<MlModelAssetLoader>(MlModelAssetLoader.new);
+  sl.registerLazySingleton<OnDeviceMlRepository>(
+    () => OnDeviceMlRepositoryImpl(loader: sl<MlModelAssetLoader>()),
+  );
+  sl.registerLazySingleton(
+    () => PredictHealthReadiness(sl<OnDeviceMlRepository>()),
+  );
+  sl.registerLazySingleton(
+    () => ClassifyFoodOnDevice(sl<OnDeviceMlRepository>()),
+  );
+  sl.registerLazySingleton(
+    () => OnDeviceFoodClassifierAdapter(sl<OnDeviceMlRepository>()),
+  );
+
   sl.registerLazySingleton<FoodRecognitionRepository>(
     () => FoodRecognitionRepositoryImpl(
       logger: sl<Logger>(),
       supabaseClient: sl<SupabaseClient>(),
       cacheStore: sl<CacheStore>(),
       connectivity: sl<ConnectivityService>(),
+      onDeviceClassifier: sl<OnDeviceFoodClassifierAdapter>(),
     ),
   );
 
@@ -345,7 +368,7 @@ Future<void> initDependencies() async {
     ),
   );
 
-  // TTTTup Pro: one app-wide cubit (provided in main.dart) that follows
+  // VKU Healthy Pro: one app-wide cubit (provided in main.dart) that follows
   // the signed-in user.
   sl.registerLazySingleton<StoreBilling>(
     () => RevenueCatBilling(apiKey: Env.revenueCatGoogleApiKey),
@@ -712,6 +735,14 @@ Future<void> initDependencies() async {
   );
   sl.registerFactory(() => VitaChatCubit(sl<VitaRepository>()));
   sl.registerFactory(() => StressCheckInCubit(sl<VitaRepository>()));
+  sl.registerFactory(
+    () => MlInsightsCubit(
+      predictHealthReadiness: sl<PredictHealthReadiness>(),
+      classifyFoodOnDevice: sl<ClassifyFoodOnDevice>(),
+      repository: sl<OnDeviceMlRepository>(),
+      snapshotLoader: sl<HealthSnapshotBuilder>().build,
+    ),
+  );
 
   // 13. Activity goals
   sl.registerLazySingleton<ActivityGoalsRepository>(

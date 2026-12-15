@@ -6,7 +6,7 @@ import 'package:vital_up/core/widgets/app_list_group.dart';
 import 'package:vital_up/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:vital_up/features/subscription/presentation/widgets/pro_paywall.dart';
 
-/// Profile section for TTTTup Pro: the current plan, or what Pro adds,
+/// Profile section for VKU Healthy Pro: the current plan, or what Pro adds,
 /// followed by a section gap. Hidden where Pro can't be bought and the user
 /// doesn't have it.
 class ProPlanSection extends StatelessWidget {
@@ -27,10 +27,10 @@ class ProPlanSection extends StatelessWidget {
                 AppListTile(
                   icon: Icons.workspace_premium_rounded,
                   iconColor: context.colors.primary,
-                  title: 'TTTTup Pro',
+                  title: 'VKU Healthy Pro',
                   subtitle: state.isPro
                       ? ProStatusCard.describe(state.status)
-                      : 'More food scans and TTTT chats',
+                      : 'More food scans and Vita chats',
                   onTap: () => context.pushNamed('vitalup-pro'),
                 ),
               ],

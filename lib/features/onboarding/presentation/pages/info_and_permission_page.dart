@@ -19,7 +19,7 @@ import 'package:vital_up/features/settings/presentation/cubit/settings_cubit.dar
 import 'package:vital_up/features/settings/presentation/cubit/settings_state.dart';
 import 'package:vital_up/core/utils/health_store.dart';
 
-/// Step 7: what TTTTup keeps and never does, and the user's choices.
+/// Step 7: what VKU Healthy keeps and never does, and the user's choices.
 /// The analytics and health sync switches are the real settings (shown as
 /// they are, saved at once); reminders are turned on once the answers are
 /// saved. Continue here saves everything ([submit]) and the starting

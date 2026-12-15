@@ -118,7 +118,7 @@ class _AboutPageState extends State<AboutPage> {
     final ver = info != null
         ? '${info.version} (${info.buildNumber})'
         : 'unknown';
-    final subject = 'TTTTup Feedback ($_selectedRating Stars)';
+    final subject = 'VKU Healthy Feedback ($_selectedRating Stars)';
     final body =
         '''
 Rating: $_selectedRating / 5 Stars
@@ -171,7 +171,7 @@ Platform: ${Platform.operatingSystem} ${Platform.operatingSystemVersion}
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      header: const AppPageHeader(title: 'About TTTTup'),
+      header: const AppPageHeader(title: 'About VKU Healthy'),
       bodyPadding: EdgeInsets.fromLTRB(
         context.gutter,
         AppDimens.sectionGap,
@@ -258,7 +258,7 @@ class _HeroBanner extends StatelessWidget {
         ),
         const SizedBox(height: AppDimens.space16),
         Text(
-          'TTTTup',
+          'VKU Healthy',
           textAlign: TextAlign.center,
           style: context.text.headlineMedium,
         ),
@@ -333,7 +333,7 @@ class _RateAppCard extends StatelessWidget {
             children: [
               Flexible(
                 child: Text(
-                  'Enjoying TTTTup?',
+                  'Enjoying VKU Healthy?',
                   textAlign: TextAlign.center,
                   style: context.text.titleMedium,
                 ),
@@ -419,12 +419,12 @@ class _AboutAppCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'TTTTup was designed to eliminate fragmented fitness tracking by bringing every pillar of daily health into one intuitive, offline-first dashboard.',
+            'VKU Healthy was designed to eliminate fragmented fitness tracking by bringing every pillar of daily health into one intuitive, offline-first dashboard.',
             style: style,
           ),
           const SizedBox(height: AppDimens.space12),
           Text(
-            'From real-time GPS routes and audio split announcements to sub-second food barcode OCR and interactive 24-hour sleep dials, TTTTup empowers you to build lasting habits with effortless precision.',
+            'From real-time GPS routes and audio split announcements to sub-second food barcode OCR and interactive 24-hour sleep dials, VKU Healthy empowers you to build lasting habits with effortless precision.',
             style: style,
           ),
         ],
@@ -459,7 +459,7 @@ class _FeatureHighlights extends StatelessWidget {
     (
       icon: Icons.camera_alt_rounded,
       color: AppColors.protein,
-      title: 'AI Food Scanner & TTTT',
+      title: 'AI Food Scanner & Vita',
       desc:
           'Instant offline ML Kit nutrition OCR and personalized diet planning.',
     ),
@@ -586,7 +586,7 @@ class _Footer extends StatelessWidget {
         ),
         const SizedBox(height: AppDimens.space4),
         Text(
-          '© 2026 TTTTup Team · All rights reserved.',
+          '© 2026 VKU Healthy Team · All rights reserved.',
           textAlign: TextAlign.center,
           style: context.text.labelSmall?.copyWith(color: grey),
         ),

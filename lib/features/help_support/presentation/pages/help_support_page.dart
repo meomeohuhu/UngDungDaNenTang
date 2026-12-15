@@ -146,7 +146,7 @@ class _HelpSupportPageState extends State<HelpSupportPage> {
   );
 
   Future<void> _sendDirectEmail({
-    String subject = 'Support Inquiry - TTTTup',
+    String subject = 'Support Inquiry - VKU Healthy',
   }) async {
     var launched = false;
     try {
@@ -186,7 +186,7 @@ class _HelpSupportPageState extends State<HelpSupportPage> {
     try {
       context.pushNamed('vita-chat', extra: text.isEmpty ? null : text);
     } catch (e) {
-      debugPrint('TTTT chat not opened: $e');
+      debugPrint('Vita chat not opened: $e');
       showErrorSnackBar(context, "That screen isn't available.");
     }
   }
@@ -331,7 +331,7 @@ class _AskVitaCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Ask TTTT',
+                  'Ask Vita',
                   style: context.text.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
@@ -584,13 +584,13 @@ class _EmptySearchResults extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.space6),
           Text(
-            'Try other words, or ask TTTT your question.',
+            'Try other words, or ask Vita your question.',
             textAlign: TextAlign.center,
             style: context.text.bodyMedium?.copyWith(color: v.grayText),
           ),
           const SizedBox(height: AppDimens.space16),
           AppPrimaryButton(
-            label: 'Ask TTTT',
+            label: 'Ask Vita',
             leadingIcon: SvgPicture.asset(
               'assets/icons/nav/vita.svg',
               width: AppDimens.iconSm,

@@ -24,7 +24,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Base for every TTTTup home screen widget.
+ * Base for every VKU Healthy home screen widget.
  *
  * The app (lib/features/home_widget) formats all text and colours and saves
  * them with home_widget; widgets only lay them out, so the in-app preview and

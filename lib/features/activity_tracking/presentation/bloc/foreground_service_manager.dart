@@ -61,7 +61,7 @@ class ForegroundServiceManager {
   static String? _lastStatsText;
   static bool? _lastPaused;
 
-  static const _title = 'TTTTup Active Workout';
+  static const _title = 'VKU Healthy Active Workout';
   static const pauseButton = 'gps_workout_pause';
   static const resumeButton = 'gps_workout_resume';
 

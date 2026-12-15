@@ -188,7 +188,7 @@ AS $$
     FROM scores s
   )
   SELECT m.id, m.metric, m.starts_at, m.ends_at,
-         COALESCE(pr.username, 'TTTTup user'),
+         COALESCE(pr.username, 'VKU Healthy user'),
          m.my_status,
          (SELECT COUNT(*)::int FROM scores s WHERE s.challenge_id = m.id),
          r.score, r.rnk
@@ -228,7 +228,7 @@ BEGIN
     FROM challenge_participants p
     WHERE p.challenge_id = p_challenge AND p.status <> 'declined'
   )
-  SELECT s.user_id, COALESCE(pr.username, 'TTTTup user'), pr.avatar_url, s.status,
+  SELECT s.user_id, COALESCE(pr.username, 'VKU Healthy user'), pr.avatar_url, s.status,
          s.score,
          CASE WHEN s.score IS NULL THEN NULL
               ELSE RANK() OVER (ORDER BY s.score DESC NULLS LAST)::int END,

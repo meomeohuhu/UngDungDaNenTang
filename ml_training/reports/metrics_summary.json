@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-15",
+  "health_classifier": {
+    "architecture": "10 -> 24 (ReLU) -> 12 (ReLU) -> 4 (Softmax)",
+    "train_samples": 3600,
+    "test_samples": 900,
+    "accuracy": 0.8644,
+    "macro_f1": 0.8628,
+    "tflite_size_bytes": 2692
+  },
+  "health_regressor": {
+    "architecture": "10 -> 16 (ReLU) -> 1 (Linear)",
+    "mae": 3.1554,
+    "r2": 0.9332
+  },
+  "food_classifier": {
+    "architecture": "24 -> 48 (ReLU) -> 24 (ReLU) -> 12 (Softmax)",
+    "train_samples": 3840,
+    "test_samples": 960,
+    "accuracy": 0.9812,
+    "macro_f1": 0.9812,
+    "tflite_size_bytes": 10864
+  },
+  "weight_forecaster": {
+    "architecture": "Ridge Regression (7 features)",
+    "mae_kg": 0.0332,
+    "r2": 0.9926
+  }
+}

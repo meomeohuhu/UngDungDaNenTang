@@ -1,6 +1,6 @@
 # Backend Proxy Implementation for Food Scan Feature
 
-This document describes the backend proxy implementation required for the FatSecret API integration in the TTTTup food scan feature. The proxy is necessary to keep API credentials secure and handle OAuth signing server-side.
+This document describes the backend proxy implementation required for the FatSecret API integration in the VKU Healthy food scan feature. The proxy is necessary to keep API credentials secure and handle OAuth signing server-side.
 
 ## Overview
 

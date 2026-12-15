@@ -97,7 +97,7 @@ Future<void> pinWidget(BuildContext context, String provider) async {
       title: const Text('Add from your home screen'),
       content: const Text(
         'Touch and hold an empty spot on your home screen, tap Widgets, '
-        'find TTTTup, then drag the widget into place.',
+        'find VKU Healthy, then drag the widget into place.',
       ),
       actions: [
         TextButton(
@@ -240,7 +240,7 @@ class _WidgetsPreviewPageState extends State<WidgetsPreviewPage> {
                 _WidgetCard(
                   title: 'Shortcuts',
                   description:
-                      'Scan a meal, log water, start a workout, ask TTTT.',
+                      'Scan a meal, log water, start a workout, ask Vita.',
                   providers: WidgetSizeProviders.shortcuts,
                   initial: WidgetSize.bar,
                   canPin: android,

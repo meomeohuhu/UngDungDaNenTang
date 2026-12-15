@@ -13,7 +13,7 @@ extension ThemeContext on BuildContext {
   TextTheme get text => Theme.of(this).textTheme;
   bool get isDark => Theme.of(this).brightness == Brightness.dark;
 
-  /// TTTTup brand tokens. Falls back to the light set if the extension is
+  /// VKU Healthy brand tokens. Falls back to the light set if the extension is
   /// missing (e.g. in isolated widget tests).
   VitalUpColors get vColors =>
       Theme.of(this).extension<VitalUpColors>() ??

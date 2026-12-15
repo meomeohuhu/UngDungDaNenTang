@@ -26,7 +26,7 @@ const templates: Array<{
     file: "magic_link.html",
     kind: "magiclink",
     intro: "Enter this code in the app to sign in, or use the button on this phone.",
-    extra: [block.button("Sign in to TTTTup", "{{ .ConfirmationURL }}")],
+    extra: [block.button("Sign in to VKU Healthy", "{{ .ConfirmationURL }}")],
   },
   {
     file: "email_change.html",

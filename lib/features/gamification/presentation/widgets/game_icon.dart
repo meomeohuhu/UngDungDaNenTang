@@ -44,7 +44,7 @@ abstract final class GamificationIcons {
   static const gaming = 'assets/icons/gamification/gaming.svg';
   static const quest = 'assets/icons/gamification/quest.svg';
 
-  // TTTTup Achievement Badges
+  // VKU Healthy Achievement Badges
   static const badgeStreak3 = 'assets/images/badges/streak_3.webp';
   static const badgeStreak7 = 'assets/images/badges/streak_7.webp';
   static const badgeStreak30 = 'assets/images/badges/streak_30.webp';

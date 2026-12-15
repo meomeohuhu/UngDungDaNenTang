@@ -1,10 +1,11 @@
-name: TTTTup CI
+name: VKU Healthy CI & APK Build
 
 on:
   push:
     branches: [ main, develop ]
   pull_request:
     branches: [ main, develop ]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -12,9 +13,9 @@ concurrency:
 
 jobs:
   validate:
-    name: Lint, Test & Validate Build
+    name: Lint, Test & Build Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -54,16 +55,20 @@ jobs:
       - name: Analyze Dart Code
         run: dart analyze lib test
 
-      - name: Run Tests
+      - name: Run Automated Tests (Unit, Widget, Layout & On-Device ML)
         run: flutter test --no-pub
 
-      - name: Build Debug APK (Smoke Test)
+      - name: Build Android APK
         run: flutter build apk --debug
 
+      - name: Upload VKU Healthy Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vku-healthy-android-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 30
+
   ios-build:
-    # Compiles the iOS app (plugins via Swift Package Manager, the rest via
-    # CocoaPods) without signing, so iOS breakage shows up before a release.
-    # Analysis and tests run once, in the validate job.
     name: iOS Build (unsigned)
     runs-on: macos-15
     timeout-minutes: 45

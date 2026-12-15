@@ -27,7 +27,7 @@ export class ProviderError extends Error {
 
 /**
  * One turn of a multi-turn conversation. Sent as real provider roles, so a
- * user can't fake a model turn by typing "TTTT:" into a message.
+ * user can't fake a model turn by typing "Vita:" into a message.
  */
 export interface ChatTurn {
   role: 'user' | 'model';

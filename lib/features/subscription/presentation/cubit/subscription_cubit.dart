@@ -76,7 +76,7 @@ class SubscriptionState extends Equatable {
   ];
 }
 
-/// App-wide TTTTup Pro state (one instance, provided in `main.dart`).
+/// App-wide VKU Healthy Pro state (one instance, provided in `main.dart`).
 /// Follows the signed-in user: identifies them to the store and re-reads
 /// the plan on every sign-in, and drops to free on sign-out.
 class SubscriptionCubit extends Cubit<SubscriptionState> {

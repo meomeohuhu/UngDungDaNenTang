@@ -43,7 +43,7 @@ How it fits together:
   route on top of Home (Back returns Home), or holds it until Home shows on a
   cold start.
 - **Theme.** Colours come from `res/values/colors.xml` and
-  `res/values-night/colors.xml` (TTTTup tokens), so widgets follow the
+  `res/values-night/colors.xml` (VKU Healthy tokens), so widgets follow the
   phone's light or dark setting. Text uses Nunito from `res/font` (on iOS use the system rounded font or bundle Nunito).
 
 ### Saved keys
@@ -76,16 +76,16 @@ iOS widgets need a WidgetKit extension target, which has to be created in
 Xcode on a Mac:
 
 1. **Add an App Group.** Runner target > *Signing & Capabilities* >
-   *App Groups* > add `group.com.tarunsiddhi.vitalup`.
+   *App Groups* > add `group.com.vkuhealthy.app`.
 2. **Create the extension.** *File > New > Target > Widget Extension*, name it
    `VitalUpWidget`, untick *Include Configuration App Intent*, and add the same
    App Group to it.
 3. **Point the plugin at the group.** In `HomeWidgetService.start`, call
-   `HomeWidget.setAppGroupId('group.com.tarunsiddhi.vitalup')`, make
+   `HomeWidget.setAppGroupId('group.com.vkuhealthy.app')`, make
    `HomeWidgetService.supported` true on iOS, and pass `iOSName:` to
    `HomeWidget.updateWidget` in `updateAllWidgets`.
 4. **Read the saved keys** above from
-   `UserDefaults(suiteName: "group.com.tarunsiddhi.vitalup")` and lay them out
+   `UserDefaults(suiteName: "group.com.vkuhealthy.app")` and lay them out
    in SwiftUI, opening `vitalup://widget/open?route=...` with `.widgetURL`.
 5. **Buttons (iOS 17+).** Interactive widgets use an `AppIntent` that calls
    the plugin's background callback (see the *Interactive Widgets* section of

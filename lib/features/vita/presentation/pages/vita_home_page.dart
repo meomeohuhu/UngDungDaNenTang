@@ -23,7 +23,7 @@ class VitaHomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppScaffold(
       header: AppPageHeader(
-        title: 'TTTT',
+        title: 'Vita',
         showBack: false,
         action: Row(
           mainAxisSize: MainAxisSize.min,
@@ -43,13 +43,13 @@ class VitaHomePage extends StatelessWidget {
           const _MeetVitaCard(),
           const SizedBox(height: AppDimens.sectionGap),
           AppListGroup(
-            title: 'More from TTTT',
+            title: 'More from Vita',
             children: [
               AppListTile(
                 svgAsset: VitaIcons.dietPlan,
                 iconColor: VitaColors.accent,
                 title: 'Diet plan',
-                subtitle: "Today's meals, with TTTT's notes",
+                subtitle: "Today's meals, with Vita's notes",
                 onTap: () => context.pushNamed('vita-diet-plan'),
               ),
               AppListTile(
@@ -66,12 +66,19 @@ class VitaHomePage extends StatelessWidget {
                 subtitle: 'Your stress estimate and a tip for today',
                 onTap: () => context.pushNamed('vita-stress'),
               ),
+              AppListTile(
+                icon: Icons.memory_rounded,
+                iconColor: VitaColors.accent,
+                title: 'ML health lab',
+                subtitle: 'On-device TFLite predictions, offline',
+                onTap: () => context.pushNamed('ml-insights'),
+              ),
             ],
           ),
           const SizedBox(height: AppDimens.sectionGap),
           const AppInfoNote(
             message:
-                'TTTT gives general wellness tips, not medical advice. For '
+                'Vita gives general wellness tips, not medical advice. For '
                 'medical decisions, talk to a healthcare professional.',
           ),
           // The dashboard extends under its floating nav bar, whose height
@@ -96,7 +103,7 @@ class _MeetVitaCard extends StatelessWidget {
           const VitaAvatar.large(),
           const SizedBox(height: AppDimens.space16),
           Text(
-            'Meet TTTT',
+            'Meet Vita',
             textAlign: TextAlign.center,
             style: context.text.headlineSmall?.copyWith(
               color: context.colors.onSurface,
@@ -105,7 +112,7 @@ class _MeetVitaCard extends StatelessWidget {
           const SizedBox(height: AppDimens.space8),
           Text(
             'Your AI health coach. Ask about food, sleep, stress, activity '
-            'or how to use TTTTup.',
+            'or how to use VKU Healthy.',
             textAlign: TextAlign.center,
             style: context.text.bodyMedium?.copyWith(
               color: context.vColors.grayText,
@@ -113,7 +120,7 @@ class _MeetVitaCard extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.space16),
           AppPrimaryButton(
-            label: 'Chat with TTTT',
+            label: 'Chat with Vita',
             onTap: () => context.pushNamed('vita-chat'),
           ),
           const SizedBox(height: AppDimens.space8),
@@ -124,7 +131,7 @@ class _MeetVitaCard extends StatelessWidget {
   }
 }
 
-/// TTTTup Pro in the header: free users see what Pro adds, Pro users
+/// VKU Healthy Pro in the header: free users see what Pro adds, Pro users
 /// their plan. Hidden where Pro can't be bought and the user isn't Pro.
 class _ProAction extends StatelessWidget {
   const _ProAction();
@@ -138,7 +145,7 @@ class _ProAction extends StatelessWidget {
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: AppDimens.space8),
       child: AppHeaderAction(
-        tooltip: plan.isPro ? 'Your Pro plan' : 'Get TTTTup Pro',
+        tooltip: plan.isPro ? 'Your Pro plan' : 'Get VKU Healthy Pro',
         icon: const Icon(Icons.workspace_premium_outlined),
         onTap: () => context.pushNamed('vitalup-pro'),
       ),

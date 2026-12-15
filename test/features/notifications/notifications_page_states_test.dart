@@ -42,7 +42,7 @@ final _items = [
   AppNotification(
     id: 2,
     type: NotificationType.announcement,
-    title: 'New in TTTTup',
+    title: 'New in VKU Healthy',
     body: 'Weekly summaries now arrive on Sunday evening.',
     createdAt: _now.subtract(const Duration(days: 3)),
     readAt: _now.subtract(const Duration(days: 2)),
@@ -78,7 +78,7 @@ void main() {
     pending.complete(_items);
     await settle(tester);
     expect(find.byType(VitalUpLoader), findsNothing);
-    expect(find.text('New in TTTTup'), findsOneWidget);
+    expect(find.text('New in VKU Healthy'), findsOneWidget);
   });
 
   testWidgets('a failed load shows the error, and retry loads', (tester) async {
@@ -94,7 +94,7 @@ void main() {
 
     expect(repo.calls, 2);
     expect(find.byType(LoadErrorView), findsNothing);
-    expect(find.text('New in TTTTup'), findsOneWidget);
+    expect(find.text('New in VKU Healthy'), findsOneWidget);
     expect(find.text('1 unread'), findsOneWidget);
   });
 

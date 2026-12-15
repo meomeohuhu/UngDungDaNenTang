@@ -305,7 +305,7 @@ INSERT INTO levels (level, min_points, title) VALUES
   (17, 47000, 'Mythic'),
   (18, 56000, 'Immortal'),
   (19, 66000, 'Icon'),
-  (20, 77000, 'TTTTup Legend')
+  (20, 77000, 'VKU Healthy Legend')
 ON CONFLICT (level) DO NOTHING;
 
 INSERT INTO badges (code, name, description, icon_key, kind, source, threshold, bonus_points, sort) VALUES
@@ -328,7 +328,7 @@ INSERT INTO badges (code, name, description, icon_key, kind, source, threshold, 
 ON CONFLICT (code) DO NOTHING;
 
 INSERT INTO communities (slug, name, type, description, icon_key, score_categories, sort) VALUES
-  ('global',        'Global',                 'global',   'Everyone on TTTTup',                          'global',        NULL,                     0),
+  ('global',        'Global',                 'global',   'Everyone on VKU Healthy',                          'global',        NULL,                     0),
   ('weight-loss',   'Weight Loss',            'interest', 'Eat well, move more and stay consistent',      'weight-loss',   NULL,                     10),
   ('runners',       'Runners',                'interest', 'For everyone who loves to run',                'runners',       ARRAY['fitness'],         11),
   ('joggers',       'Joggers & Walkers',      'interest', 'Daily walks, jogs and step goals',             'joggers',       ARRAY['fitness'],         12),

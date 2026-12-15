@@ -171,7 +171,7 @@
     <TextView android:id="@+id/wg_action3_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
     android:fontFamily="@font/nunito_medium" android:textSize="12dp" android:textColor="@color/wg_primary"
     android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"
-    android:text="Ask TTTT" android:layout_marginStart="4dp"/>
+    android:text="Ask Vita" android:layout_marginStart="4dp"/>
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>

@@ -8,7 +8,7 @@ void main() {
   final start = DateTime(2026, 10, 1, 7);
   final end = start.add(const Duration(minutes: 30));
 
-  test('a watch run becomes a TTTTup run with pace and calories', () {
+  test('a watch run becomes a VKU Healthy run with pace and calories', () {
     final session = HealthImportService.workoutToSession(
       'abc',
       start,

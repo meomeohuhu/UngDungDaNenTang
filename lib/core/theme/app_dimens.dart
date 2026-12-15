@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Spacing, sizing, radius and elevation tokens — taken from the TTTTup
+/// Spacing, sizing, radius and elevation tokens — taken from the VKU Healthy
 /// Figma file (412dp-wide frames). Page gutter is fixed at 16dp by product
 /// decision (Figma shows 20).
 ///
@@ -128,7 +128,7 @@ class AppDimens {
   static const double goalDialMaxSize = 240.0;
   static const double goalPresetHeight = 40.0;
 
-  /// TTTTup Pro: the hero badge, the soft glow behind it, and the width a
+  /// VKU Healthy Pro: the hero badge, the soft glow behind it, and the width a
   /// plan tile needs to sit beside the other one (scaled with text).
   static const double proBadge = 64.0;
   static const double proGlow = 120.0;

@@ -12,7 +12,7 @@ import 'package:vital_up/features/vita/domain/repositories/vita_repository.dart'
 import 'package:vital_up/features/vita/presentation/widgets/vita_insight_card.dart';
 import 'package:vital_up/features/vita/presentation/widgets/vita_page_body.dart';
 
-/// Today's stress estimate, the check-in, TTTT's tip and what may be
+/// Today's stress estimate, the check-in, Vita's tip and what may be
 /// adding stress. The score is worked out on the device from the check-in
 /// and lifestyle triggers; only the tip comes from the AI.
 class VitaStressGuidePage extends StatefulWidget {

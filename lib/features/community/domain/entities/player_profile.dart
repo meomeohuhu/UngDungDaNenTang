@@ -53,7 +53,7 @@ class PlayerProfile extends Equatable {
     int n(String key) => (json[key] as num?)?.toInt() ?? 0;
     return PlayerProfile(
       userId: json['user_id'] as String,
-      username: json['username'] as String? ?? 'TTTTup user',
+      username: json['username'] as String? ?? 'VKU Healthy user',
       displayName: json['display_name'] as String?,
       avatarUrl: json['avatar_url'] as String?,
       level: (json['level'] as num?)?.toInt() ?? 1,

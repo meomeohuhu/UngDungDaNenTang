@@ -83,7 +83,7 @@ class VitaLocalDataSource {
           if (e.value is num) e.key: (e.value as num).toInt(),
       };
     } catch (e) {
-      debugPrint('TTTT scores unreadable: $e');
+      debugPrint('Vita scores unreadable: $e');
       return {};
     }
   }
@@ -130,7 +130,7 @@ class VitaLocalDataSource {
     try {
       decoded = jsonDecode(raw);
     } catch (e) {
-      debugPrint('TTTT $key unreadable: $e');
+      debugPrint('Vita $key unreadable: $e');
       return [];
     }
     if (decoded is! List) return [];
@@ -139,7 +139,7 @@ class VitaLocalDataSource {
       try {
         items.add(parse(item));
       } catch (e) {
-        debugPrint('TTTT $key: skipped bad entry ($e)');
+        debugPrint('Vita $key: skipped bad entry ($e)');
       }
     }
     return items;

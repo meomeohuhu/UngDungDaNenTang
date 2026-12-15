@@ -254,7 +254,7 @@ class _OnboardingFlowPageState extends State<OnboardingFlowPage> {
     ),
     OnboardingStep.privacy => (
       'Your data, your call',
-      'We only keep what TTTTup needs to help you.',
+      'We only keep what VKU Healthy needs to help you.',
     ),
   };
 }

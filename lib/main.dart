@@ -171,7 +171,7 @@ class MyApp extends StatelessWidget {
         // user's nights.)
         BlocProvider(create: (context) => sl<vital_up_dashboard.ScreenTimeCubit>()..loadStats()),
         BlocProvider(create: (context) => sl<SettingsCubit>()..loadSettings()),
-        // TTTTup Pro, read by gates and the paywall anywhere in the app.
+        // VKU Healthy Pro, read by gates and the paywall anywhere in the app.
         BlocProvider.value(value: sl<SubscriptionCubit>()..start()),
       ],
       child: BlocBuilder<SettingsCubit, SettingsState>(
@@ -193,7 +193,7 @@ class MyApp extends StatelessWidget {
           }
 
           return MaterialApp.router(
-            title: 'TTTTup',
+            title: 'VKU Healthy',
             debugShowCheckedModeBanner: false,
             scaffoldMessengerKey: rootScaffoldMessengerKey,
             locale: kDebugMode ? DevicePreview.locale(context) : null,
@@ -236,14 +236,14 @@ class _StartupFailedApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TTTTup',
+      title: 'VKU Healthy',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       home: const Scaffold(
         body: SafeArea(
           child: AppErrorFallback(
-            message: "TTTTup couldn't start. Close the app and open it again.",
+            message: "VKU Healthy couldn't start. Close the app and open it again.",
           ),
         ),
       ),

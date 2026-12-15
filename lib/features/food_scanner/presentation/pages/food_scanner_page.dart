@@ -1342,7 +1342,7 @@ class CameraPermissionSheet extends StatelessWidget {
                     title: 'Scan your food',
                     message:
                         'Point your camera at a meal, a barcode or a '
-                        'nutrition label and TTTTup fills in the details.',
+                        'nutrition label and VKU Healthy fills in the details.',
                   ),
                   missing: const [AppPermission.camera],
                   blocked: blocked,

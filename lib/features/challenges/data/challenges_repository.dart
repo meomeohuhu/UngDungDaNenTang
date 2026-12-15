@@ -114,7 +114,7 @@ class Challenge extends Equatable {
     metric: ChallengeMetric.fromCode(json['metric'] as String?),
     startsAt: DateTime.parse(json['starts_at'] as String).toLocal(),
     endsAt: DateTime.parse(json['ends_at'] as String).toLocal(),
-    creatorUsername: json['creator_username'] as String? ?? 'TTTTup user',
+    creatorUsername: json['creator_username'] as String? ?? 'VKU Healthy user',
     myStatus: ParticipantStatus.fromName(json['my_status'] as String?),
     participants: (json['participants'] as num?)?.toInt() ?? 0,
     myScore: (json['my_score'] as num?)?.toDouble(),
@@ -159,7 +159,7 @@ class ChallengeStanding extends Equatable {
   factory ChallengeStanding.fromJson(Map<String, dynamic> json) =>
       ChallengeStanding(
         userId: json['user_id'] as String,
-        username: json['username'] as String? ?? 'TTTTup user',
+        username: json['username'] as String? ?? 'VKU Healthy user',
         avatarUrl: json['avatar_url'] as String?,
         status: ParticipantStatus.fromName(json['status'] as String?),
         score: (json['score'] as num?)?.toDouble(),

@@ -51,7 +51,7 @@
         android:required="false" />
 
     <application
-        android:label="TTTTup"
+        android:label="VKU Healthy"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
@@ -73,7 +73,7 @@
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@mipmap/ic_launcher" />
 
-        <!-- Health Connect: "why does TTTTup need access" opens the privacy
+        <!-- Health Connect: "why does VKU Healthy need access" opens the privacy
              policy (Android 13 and lower)... -->
         <activity
             android:name=".PermissionsRationaleActivity"

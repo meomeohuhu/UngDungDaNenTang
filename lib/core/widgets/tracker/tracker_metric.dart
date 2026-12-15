@@ -14,7 +14,7 @@ abstract final class TrackerIcons {
   static const String plan = 'assets/icons/nav/vita.svg';
 }
 
-/// Every metric TTTTup tracks. Each one follows the same pattern —
+/// Every metric VKU Healthy tracks. Each one follows the same pattern —
 /// goal, daily logging, progress (home card) and insights (detail page) —
 /// and is drawn with the same icon and accent everywhere.
 enum TrackerMetric {

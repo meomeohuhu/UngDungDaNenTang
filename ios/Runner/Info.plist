@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>TTTTup</string>
+	<string>VKU Healthy</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>TTTTup</string>
+	<string>VKU Healthy</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -45,21 +45,21 @@
 	<!-- Purpose strings. Each one enables its permission_handler strategy
 	     (SPM reads these keys), so keep only what the app asks for. -->
 	<key>NSAppleMusicUsageDescription</key>
-	<string>TTTTup plays music from your library during workouts.</string>
+	<string>VKU Healthy plays music from your library during workouts.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>TTTTup connects to Bluetooth heart rate straps to show your heart rate during workouts.</string>
+	<string>VKU Healthy connects to Bluetooth heart rate straps to show your heart rate during workouts.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>TTTTup uses the camera to scan food, barcodes and nutrition labels.</string>
+	<string>VKU Healthy uses the camera to scan food, barcodes and nutrition labels.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>TTTTup uses Face ID to unlock the app when app lock is on.</string>
+	<string>VKU Healthy uses Face ID to unlock the app when app lock is on.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>TTTTup reads your steps, workouts, weight and sleep from Apple Health to show your progress. TTTTup never writes to Apple Health.</string>
+	<string>VKU Healthy reads your steps, workouts, weight and sleep from Apple Health to show your progress. VKU Healthy never writes to Apple Health.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>TTTTup uses your location to map your route and measure distance and pace during walks, runs and rides, and to download maps of your area for offline use.</string>
+	<string>VKU Healthy uses your location to map your route and measure distance and pace during walks, runs and rides, and to download maps of your area for offline use.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>TTTTup uses motion data to count your steps during workouts.</string>
+	<string>VKU Healthy uses motion data to count your steps during workouts.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>TTTTup lets you choose a food photo from your library to scan.</string>
+	<string>VKU Healthy lets you choose a food photo from your library to scan.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

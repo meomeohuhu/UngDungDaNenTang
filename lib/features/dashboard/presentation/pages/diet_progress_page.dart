@@ -222,7 +222,7 @@ class _DietPlanActionCard extends StatelessWidget {
               subtitle: plan != null
                   ? '${plan.meals.length} meals · '
                         '${NumberFormat.decimalPattern().format(plan.totalCalories.round())} kcal a day'
-                  : 'TTTT builds one around your goals',
+                  : 'Vita builds one around your goals',
               onTap: () async {
                 await context.pushNamed(
                   plan != null ? 'vita-diet-plan' : 'diet-plan-prefs',

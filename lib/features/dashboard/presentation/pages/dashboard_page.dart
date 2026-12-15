@@ -202,7 +202,7 @@ class _DashboardPageState extends State<DashboardPage> {
   static const _items = [
     AppBottomNavItem('Home', 'assets/icons/nav/home.svg'),
     AppBottomNavItem('Scan', 'assets/icons/nav/scanner.svg'),
-    AppBottomNavItem('TTTT', 'assets/icons/nav/vita.svg'),
+    AppBottomNavItem('Vita', 'assets/icons/nav/vita.svg'),
     AppBottomNavItem('Arena', GamificationIcons.community),
     AppBottomNavItem('Profile', 'assets/icons/nav/profile.svg'),
   ];

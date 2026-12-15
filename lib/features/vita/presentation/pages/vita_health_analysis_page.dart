@@ -11,7 +11,7 @@ import 'package:vital_up/features/vita/presentation/utils/vita_icons.dart';
 import 'package:vital_up/features/vita/presentation/widgets/vita_insight_card.dart';
 import 'package:vital_up/features/vita/presentation/widgets/vita_page_body.dart';
 
-/// What the user's logs say, one card per area, under TTTT's one-line
+/// What the user's logs say, one card per area, under Vita's one-line
 /// summary. Figures are worked out on the device; only the summary line
 /// comes from the AI.
 class VitaHealthAnalysisPage extends StatefulWidget {
@@ -58,7 +58,7 @@ class _VitaHealthAnalysisPageState extends State<VitaHealthAnalysisPage> {
               const AppInfoNote(
                 message:
                     'Log meals, sleep, water and workouts, or turn on Health '
-                    'sync in Settings, and TTTT will cover more here.',
+                    'sync in Settings, and Vita will cover more here.',
               ),
             ],
             for (final signal in analysis.signals) ...[

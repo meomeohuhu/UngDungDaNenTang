@@ -14,9 +14,9 @@ class ProLimit {
 
 abstract final class ProLimits {
   static const photoScans = ProLimit('Photo food scans', free: 5, pro: 100);
-  static const vitaChats = ProLimit('TTTT chat messages', free: 15, pro: 150);
+  static const vitaChats = ProLimit('Vita chat messages', free: 15, pro: 150);
   static const dietPlans = ProLimit('AI diet plans', free: 3, pro: 20);
-  static const insights = ProLimit('TTTT insights', free: 3, pro: 20);
+  static const insights = ProLimit('Vita insights', free: 3, pro: 20);
 
   static const all = [photoScans, vitaChats, dietPlans, insights];
 }
@@ -24,7 +24,7 @@ abstract final class ProLimits {
 /// Which daily limit sent the user to the paywall.
 enum ProReason {
   photoScans(ProLimits.photoScans, "You've used today's free photo scans"),
-  vitaChats(ProLimits.vitaChats, "You've used today's free TTTT messages"),
+  vitaChats(ProLimits.vitaChats, "You've used today's free Vita messages"),
   dietPlans(ProLimits.dietPlans, "You've used today's free diet plans"),
   insights(ProLimits.insights, "You've used today's free insights");
 

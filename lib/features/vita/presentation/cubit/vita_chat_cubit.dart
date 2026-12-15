@@ -118,7 +118,7 @@ class VitaChatCubit extends Cubit<VitaChatState> {
     try {
       return await _repository.loadHistory();
     } catch (e) {
-      debugPrint('TTTT chat history unreadable: $e');
+      debugPrint('Vita chat history unreadable: $e');
       return const [];
     }
   }
@@ -128,7 +128,7 @@ class VitaChatCubit extends Cubit<VitaChatState> {
     try {
       return _repository.readChatScroll();
     } catch (e) {
-      debugPrint('TTTT chat scroll unreadable: $e');
+      debugPrint('Vita chat scroll unreadable: $e');
       return null;
     }
   }
@@ -136,7 +136,7 @@ class VitaChatCubit extends Cubit<VitaChatState> {
   /// Kept even after this cubit is closed (the page saves it on leaving).
   void saveScroll(double? offsetFromEnd) {
     _repository.saveChatScroll(offsetFromEnd).catchError((Object e) {
-      debugPrint('TTTT chat scroll not saved: $e');
+      debugPrint('Vita chat scroll not saved: $e');
     });
   }
 
@@ -234,7 +234,7 @@ class VitaChatCubit extends Cubit<VitaChatState> {
           .withLoadTimeout(replyTimeout);
       outcome = _ReplyOutcome([...history, reply]);
     } catch (e) {
-      debugPrint('TTTT reply failed: $e');
+      debugPrint('Vita reply failed: $e');
       outcome = _ReplyOutcome(
         [
           ...history.sublist(0, history.length - 1),
@@ -256,7 +256,7 @@ class VitaChatCubit extends Cubit<VitaChatState> {
     try {
       await _repository.saveHistory(messages);
     } catch (e) {
-      debugPrint('TTTT chat history not saved: $e');
+      debugPrint('Vita chat history not saved: $e');
     }
   }
 }

@@ -356,7 +356,7 @@ class _ChampionRow extends StatelessWidget {
                 children: [
                   Text(
                     group.community.type == CommunityType.global
-                        ? 'Everyone on TTTTup'
+                        ? 'Everyone on VKU Healthy'
                         : group.community.name,
                     style: context.text.titleSmall?.copyWith(
                       color: context.colors.onSurface,

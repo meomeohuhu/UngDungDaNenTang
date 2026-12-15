@@ -531,7 +531,7 @@ void main() {
       VitaMessage(
         sender: VitaSender.vita,
         text:
-            'A solid week, Tarun. You hit your step goal on 5 of 7 days '
+            'A solid week, Thinh. You hit your step goal on 5 of 7 days '
             'and logged every meal. Sleep is the one to watch: 6h 40m a '
             'night, about 1h 20m under your goal.',
         bullets: const [

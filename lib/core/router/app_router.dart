@@ -55,6 +55,8 @@ import 'package:vital_up/features/vita/presentation/pages/vita_diet_plan_page.da
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vital_up/features/vita/presentation/pages/vita_health_analysis_page.dart';
 import 'package:vital_up/features/vita/presentation/pages/vita_stress_guide_page.dart';
+import 'package:vital_up/features/ml_insights/presentation/cubit/ml_insights_cubit.dart';
+import 'package:vital_up/features/ml_insights/presentation/pages/ml_health_lab_page.dart';
 import 'package:vital_up/core/di/injection_container.dart';
 import 'package:vital_up/core/theme/app_theme.dart';
 import 'package:vital_up/core/widgets/app_buttons.dart';
@@ -652,6 +654,17 @@ class AppRouter {
         name: 'vita-stress',
         pageBuilder: (context, state) =>
             AppPage(key: state.pageKey, child: const VitaStressGuidePage()),
+      ),
+      GoRoute(
+        path: '/vita/ml-lab',
+        name: 'ml-insights',
+        pageBuilder: (context, state) => AppPage(
+          key: state.pageKey,
+          child: BlocProvider<MlInsightsCubit>(
+            create: (context) => sl<MlInsightsCubit>()..load(),
+            child: const MlHealthLabPage(),
+          ),
+        ),
       ),
       // Home screen widget taps (vitalup://widget/open?route=...). Flutter
       // passes the link as /open?...; HomeWidgetService decides where it goes.

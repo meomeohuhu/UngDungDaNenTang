@@ -77,9 +77,9 @@ enum GoalMetric {
 }
 
 /// A day's steps from Health Connect ([health], null when not readable) and
-/// from workouts tracked in TTTTup ([tracked]). The larger one, not the
+/// from workouts tracked in VKU Healthy ([tracked]). The larger one, not the
 /// sum: Health Connect usually already counts a tracked walk, but it reads 0
-/// when no app on the phone writes steps to it (TTTTup only reads).
+/// when no app on the phone writes steps to it (VKU Healthy only reads).
 int dailySteps({required int? health, required int tracked}) {
   final h = health ?? 0;
   return h > tracked ? h : tracked;

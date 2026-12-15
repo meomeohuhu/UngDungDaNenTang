@@ -24,8 +24,8 @@ final bool readmeShots = Platform.environment['README_SHOTS'] == '1';
 /// A common Android phone (Pixel 7 class), in dp.
 const Size kReadmePhone = Size(412, 892);
 
-const String kDemoName = 'TTTT User';
-const String kDemoUsername = 'tttt_user';
+const String kDemoName = 'VKU Student';
+const String kDemoUsername = 'vku_user';
 
 /// The dashboard's floating nav bar with [index] selected (mirrors
 /// `_DashboardPageState._items`).

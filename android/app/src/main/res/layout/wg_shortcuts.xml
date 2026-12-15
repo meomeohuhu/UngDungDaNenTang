@@ -58,7 +58,7 @@
     <TextView android:id="@+id/wg_sc4_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
     android:fontFamily="@font/nunito_medium" android:textSize="11dp" android:textColor="@color/wg_text"
     android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"
-    android:text="TTTT" android:layout_marginTop="4dp"/>
+    android:text="Vita" android:layout_marginTop="4dp"/>
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>

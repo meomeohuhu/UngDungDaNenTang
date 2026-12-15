@@ -109,7 +109,7 @@ class DataExportService {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path, mimeType: 'application/zip')],
-          subject: 'My TTTTup data',
+          subject: 'My VKU Healthy data',
         ),
       );
       return null;
@@ -301,12 +301,12 @@ Map<String, String> buildExportFiles(ExportData d) {
   String iso(DateTime t) => t.toIso8601String();
   return {
     'README.txt':
-        'Your TTTTup data, exported ${iso(d.exportedAt)}.\n\n'
+        'Your VKU Healthy data, exported ${iso(d.exportedAt)}.\n\n'
         'CSV files open in any spreadsheet app. JSON files have full detail\n'
         '(meal items and nutrition, workout GPS routes). Weights are in kg,\n'
         'distances in metres, durations in minutes or seconds as labelled.\n'
         'Meal photos stay on your phone and are not included.\n'
-        'app_data.json has settings, goals, TTTT chats and insights, mood\n'
+        'app_data.json has settings, goals, Vita chats and insights, mood\n'
         'scores, workout notes and your diet plan. arena.json has points,\n'
         'level, badges, daily reports, friends, communities, awards,\n'
         'challenges, notifications and weekly summaries.\n',

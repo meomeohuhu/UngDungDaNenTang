@@ -62,7 +62,7 @@ object WidgetMidnight {
             alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next.timeInMillis, pending)
         } catch (e: Exception) {
             // Too many alarms or a restricted device: the 30 minute update remains.
-            android.util.Log.w("TTTTup", "Midnight widget update not scheduled: ${e.javaClass.simpleName}")
+            android.util.Log.w("VKU Healthy", "Midnight widget update not scheduled: ${e.javaClass.simpleName}")
         }
     }
 }

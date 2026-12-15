@@ -27,7 +27,7 @@ class PurchaseFailed extends PurchaseOutcome {
   const PurchaseFailed(this.message);
 }
 
-/// TTTTup Pro: the store (RevenueCat) for buying and the plan's details,
+/// VKU Healthy Pro: the store (RevenueCat) for buying and the plan's details,
 /// the server (`subscriptions`, kept by the RevenueCat webhook) for what
 /// the AI functions actually allow.
 abstract class SubscriptionRepository {

@@ -82,7 +82,7 @@ class _VitaAiConsentSheetState extends State<_VitaAiConsentSheet> {
             ),
             const SizedBox(height: AppDimens.space8),
             Text(
-              'To answer you, TTTT and AI plans send your questions, profile '
+              'To answer you, Vita and AI plans send your questions, profile '
               'basics and what you log to Google Gemini. Never used for ads '
               'or sold.',
               style: context.text.bodyMedium,

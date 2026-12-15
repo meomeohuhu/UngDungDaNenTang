@@ -1,5 +1,5 @@
 # ==============================================================================
-# TTTTup Production ProGuard / R8 Rules
+# VKU Healthy Production ProGuard / R8 Rules
 # ==============================================================================
 
 # 1. Google ML Kit & Google Play Services Auth (Google Sign-In)

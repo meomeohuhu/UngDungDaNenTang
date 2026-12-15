@@ -16,15 +16,15 @@ class VitaException implements Exception {
   });
 
   // Short user-facing messages (no technical detail; that goes to logs).
-  static const couldNotReply = "TTTT couldn't reply. Try again.";
-  static const signIn = 'Sign in to chat with TTTT.';
+  static const couldNotReply = "Vita couldn't reply. Try again.";
+  static const signIn = 'Sign in to chat with Vita.';
   static const sessionExpired = 'Your session expired. Sign in again.';
   static String get dailyLimitReached =>
-      "You've hit today's TTTT limit. It resets at ${quotaResetTime()}.";
-  static const tooSlow = 'TTTT is taking too long. Try again.';
+      "You've hit today's Vita limit. It resets at ${quotaResetTime()}.";
+  static const tooSlow = 'Vita is taking too long. Try again.';
   static const tooFast = "You're sending messages quickly. Wait a minute.";
   static const offlineMessage = "You're offline. Try again when connected.";
-  static const consentNeeded = 'Allow TTTT to use your data to get a reply.';
+  static const consentNeeded = 'Allow Vita to use your data to get a reply.';
 
   @override
   String toString() => message;

@@ -37,7 +37,7 @@ class _VitaAiDataPageState extends State<VitaAiDataPage> {
     if (!on) {
       showSuccessSnackBar(
         context,
-        'TTTT and AI plans are off until you agree.',
+        'Vita and AI plans are off until you agree.',
       );
     }
   }
@@ -69,7 +69,7 @@ class _VitaAiDataPageState extends State<VitaAiDataPage> {
             children: [
               AppListTile(
                 icon: Icons.auto_awesome_outlined,
-                title: 'Use TTTT and AI plans',
+                title: 'Use Vita and AI plans',
                 subtitle: sharing
                     ? 'Your data is shared to answer you'
                     : 'Off. Nothing is sent to the AI',
@@ -97,7 +97,7 @@ class _VitaAiDataPageState extends State<VitaAiDataPage> {
               AppListTile(
                 icon: Icons.chat_bubble_outline_rounded,
                 title: 'Your questions',
-                subtitle: 'What you ask TTTT and your plan choices',
+                subtitle: 'What you ask Vita and your plan choices',
               ),
               AppListTile(
                 icon: Icons.person_outline_rounded,

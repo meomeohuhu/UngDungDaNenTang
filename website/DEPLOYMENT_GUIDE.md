@@ -17,7 +17,7 @@ Cloudflare Pages provides global CDN speed, zero cold starts, unlimited free ban
 1. Go to [dash.cloudflare.com](https://dash.cloudflare.com/) and log in (or sign up for a free account).
 2. On the left sidebar, click **Compute (Workers) & Pages** &rarr; **Pages** &rarr; **Create application**.
 3. Select **Upload assets** (Direct Upload):
-   - Project name: `TTTTup`
+   - Project name: `VKU Healthy`
    - Drag and drop the `vitalup/website` folder directly into the upload area (or zip the folder contents and upload).
    - Click **Deploy site**.
 4. **Connect your domain `vitalup.live`:**

@@ -2,7 +2,7 @@
 <resources>
     <color name="ic_launcher_background">#FFFFFF</color>
 
-    <!-- Home screen widgets: TTTTup tokens from lib/core/theme/app_colors.dart.
+    <!-- Home screen widgets: VKU Healthy tokens from lib/core/theme/app_colors.dart.
          Dark values live in values-night/colors.xml. -->
     <color name="wg_surface">#FFFEFEFE</color>
     <color name="wg_tile">#21BABABA</color>

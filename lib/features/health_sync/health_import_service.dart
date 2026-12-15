@@ -13,7 +13,7 @@ import 'package:vital_up/features/weight/data/weight_service.dart';
 import 'package:vital_up/core/utils/date_range_utils.dart';
 
 /// Brings weight entries and workouts from Health Connect / Apple Health
-/// into TTTTup, so people with a smart scale or watch don't log twice.
+/// into VKU Healthy, so people with a smart scale or watch don't log twice.
 ///
 /// Runs only while Settings > Health Sync is on: when it's turned on, when
 /// the home screen opens and when the app returns to the foreground (at
@@ -171,14 +171,14 @@ class HealthImportService {
     return false;
   }
 
-  /// Weights outside the range TTTTup accepts when typed are bad readings
+  /// Weights outside the range VKU Healthy accepts when typed are bad readings
   /// (a bag on the scale, a unit mix-up) and are not imported.
   static bool isPlausibleWeightKg(double kg) =>
       kg.isFinite &&
       kg >= InputLimits.weightKgMin &&
       kg <= InputLimits.weightKgMax;
 
-  /// The TTTTup workout type for a health-store workout without a route,
+  /// The VKU Healthy workout type for a health-store workout without a route,
   /// or null for sessions that aren't exercise (breathing, cool-down).
   static ActivityType? workoutTypeFor(HealthWorkoutActivityType t) {
     return switch (t) {
@@ -233,7 +233,7 @@ class HealthImportService {
     };
   }
 
-  /// A health-store workout as a TTTTup session, or null for sessions that
+  /// A health-store workout as a VKU Healthy session, or null for sessions that
   /// aren't exercise and for empty or implausibly long workouts.
   static ActivitySession? workoutToSession(
     String uuid,

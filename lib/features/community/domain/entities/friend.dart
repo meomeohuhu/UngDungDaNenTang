@@ -33,7 +33,7 @@ class Friend extends Equatable {
 
   factory Friend.fromJson(Map<String, dynamic> json) => Friend(
     userId: json['user_id'] as String,
-    username: json['username'] as String? ?? 'TTTTup user',
+    username: json['username'] as String? ?? 'VKU Healthy user',
     fullName: json['full_name'] as String?,
     avatarUrl: json['avatar_url'] as String?,
     level: (json['level'] as num?)?.toInt() ?? 1,

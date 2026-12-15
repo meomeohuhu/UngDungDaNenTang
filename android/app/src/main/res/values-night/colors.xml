@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Home screen widgets, dark theme: TTTTup dark tokens. -->
+    <!-- Home screen widgets, dark theme: VKU Healthy dark tokens. -->
     <color name="wg_surface">#FF1C1C1C</color>
     <color name="wg_tile">#14FFFFFF</color>
     <color name="wg_border">#26FFFFFF</color>

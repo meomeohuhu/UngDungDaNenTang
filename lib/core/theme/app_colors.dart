@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Raw colour palette — single source of truth, taken from the TTTTup Figma
+/// Raw colour palette — single source of truth, taken from the VKU Healthy Figma
 /// file (page "design" → section "light theme", node 206:4919).
 ///
 /// Widgets should NOT reference these directly for surface/text colours —
@@ -275,7 +275,7 @@ class VitaColors {
   /// text on light: text uses `vColors.accentText`).
   static const Color accent = Color(0xFF17B0CA);
 
-  /// The user's chat bubble: deep teal under near-white text (5:1). TTTT's
+  /// The user's chat bubble: deep teal under near-white text (5:1). Vita's
   /// own bubbles are glass cards, so both follow the theme.
   static const Color userBubble = AppColors.teal;
   static const Color userText = AppColors.lighter;

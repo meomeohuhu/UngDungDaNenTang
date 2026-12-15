@@ -1,4 +1,4 @@
-# TTTTup - Play Store Release & CI/CD Guide
+# VKU Healthy - Play Store Release & CI/CD Guide
 
 This guide covers everything configured for production deployment, CI/CD automation, Shorebird OTA code push, Firebase Analytics, and code obfuscation.
 
@@ -42,7 +42,7 @@ Integrated alongside Firebase Crashlytics & Messaging via `AnalyticsService` (`l
 
 ## 3. Code Obfuscation & Android Production Build
 
-TTTTup employs a two-tier obfuscation and size-reduction strategy:
+VKU Healthy employs a two-tier obfuscation and size-reduction strategy:
 
 ### A. Dart Bytecode Obfuscation & Symbol Stripping
 Removes all class names, method names, and source identifiers from Dart bytecode:
@@ -148,7 +148,7 @@ and its passwords.
 ### Keys and sign-in (package was renamed to `com.vitalup.app`)
 - [ ] Copy the **App signing key** and **Upload key** SHA-1/SHA-256 from Play Console > Test and release > App integrity.
 - [ ] Add both SHA-1s to the Firebase Android app `com.vitalup.app`, then re-download `google-services.json` and update
-      the `GOOGLE_SERVICES_JSON_BASE64` secret. The old `com.tarun_siddhi.vital_up` client can be deleted.
+      the `GOOGLE_SERVICES_JSON_BASE64` secret. The legacy debug client can be deleted.
 - [ ] Create a Google Cloud **Android OAuth client** for `com.vitalup.app` with the Play App Signing SHA-1 (and the upload
       key SHA-1 for sideloaded builds). Without it Google Sign-In fails only on Play-installed builds.
 

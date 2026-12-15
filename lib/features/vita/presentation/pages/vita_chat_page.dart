@@ -34,7 +34,7 @@ class VitaChatArgs {
 /// Chat with Vita: replies grouped by day, suggested questions until the
 /// first one is asked, composer pinned at the bottom.
 class VitaChatPage extends StatelessWidget {
-  /// Sent on open, e.g. "Ask TTTT to tweak this plan" from the diet plan.
+  /// Sent on open, e.g. "Ask Vita to tweak this plan" from the diet plan.
   final String? initialPrompt;
   final MealPlan? draftPlan;
 
@@ -150,7 +150,7 @@ class _VitaChatViewState extends State<_VitaChatView> {
       builder: (dialogContext) => AlertDialog(
         title: const Text('Clear this chat?'),
         content: const Text(
-          'Your messages with TTTT will be removed from this phone.',
+          'Your messages with Vita will be removed from this phone.',
         ),
         actions: [
           TextButton(
@@ -175,7 +175,7 @@ class _VitaChatViewState extends State<_VitaChatView> {
   Future<void> _confirmDelete(VitaMessage message) async {
     final cubit = context.read<VitaChatCubit>();
     if (cubit.state.isTyping) {
-      showErrorSnackBar(context, 'Wait for TTTT to reply, then try again.');
+      showErrorSnackBar(context, 'Wait for Vita to reply, then try again.');
       return;
     }
     final delete = await showSmoothDialog<bool>(
@@ -230,7 +230,7 @@ class _VitaChatViewState extends State<_VitaChatView> {
 
     return AppScaffold(
       header: AppPageHeader(
-        title: 'Ask TTTT',
+        title: 'Ask Vita',
         action: BlocSelector<VitaChatCubit, VitaChatState, bool>(
           selector: (state) =>
               !state.isLoading &&
@@ -349,7 +349,7 @@ class _VitaChatViewState extends State<_VitaChatView> {
               return ChatComposer(
                 enabled: canSend,
                 locked: out,
-                hintText: out ? 'No messages left today' : 'Ask TTTT anything',
+                hintText: out ? 'No messages left today' : 'Ask Vita anything',
                 onSend: cubit.send,
               );
             },

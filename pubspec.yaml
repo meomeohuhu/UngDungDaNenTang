@@ -155,6 +155,7 @@ flutter:
     - assets/icons/vita/
     - assets/audio/
     - assets/data/
+    - assets/ml/
     # JetBrains Mono for captions: google_fonts uses this instead of fetching.
     - assets/google_fonts/
     - assets/fonts/licenses/

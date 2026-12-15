@@ -119,7 +119,7 @@ class HealthSnapshotBuilder {
     try {
       return await read().timeout(kSourceTimeout);
     } catch (e) {
-      debugPrint('TTTT snapshot: $name unavailable ($e)');
+      debugPrint('Vita snapshot: $name unavailable ($e)');
       return null;
     }
   }
@@ -301,7 +301,7 @@ class HealthSnapshotBuilder {
       final result = await profiles.getProfile().withLoadTimeout();
       return result.fold((_) => null, (p) => p);
     } catch (e) {
-      debugPrint('Profile for TTTT unavailable: $e');
+      debugPrint('Profile for Vita unavailable: $e');
       return null;
     }
   }

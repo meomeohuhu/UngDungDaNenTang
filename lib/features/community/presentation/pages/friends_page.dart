@@ -630,7 +630,7 @@ class _AddFriendSheetState extends State<_AddFriendSheet> {
           Text('Add a friend', style: context.text.headlineSmall),
           const SizedBox(height: AppDimens.space4),
           Text(
-            'Send a request with their TTTTup username.',
+            'Send a request with their VKU Healthy username.',
             style: context.text.bodyMedium?.copyWith(
               color: context.vColors.grayText,
             ),

@@ -9,9 +9,9 @@ import 'package:vital_up/core/widgets/app_buttons.dart';
 Future<void> shareInvite(String? username) => SharePlus.instance.share(
   ShareParams(
     text: username != null && username.isNotEmpty
-        ? 'Join me on TTTTup to track health goals and take on '
+        ? 'Join me on VKU Healthy to track health goals and take on '
               'challenges together. Add me: @$username'
-        : 'Join me on TTTTup to track health goals and take on '
+        : 'Join me on VKU Healthy to track health goals and take on '
               'challenges together.',
   ),
 );

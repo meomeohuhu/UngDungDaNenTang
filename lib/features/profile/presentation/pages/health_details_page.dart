@@ -818,7 +818,7 @@ class _LifestyleSheetState extends State<_LifestyleSheet> {
   Widget build(BuildContext context) {
     return _SectionSheet(
       title: 'Lifestyle',
-      subtitle: 'Helps TTTT tailor its advice.',
+      subtitle: 'Helps Vita tailor its advice.',
       fields: (context) => [
         Padding(
           padding: const EdgeInsets.only(bottom: AppDimens.inputLabelGap),

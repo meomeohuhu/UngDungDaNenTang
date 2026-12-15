@@ -46,7 +46,7 @@ const levelTitles = <int, String>{
   17: 'Mythic',
   18: 'Immortal',
   19: 'Icon',
-  20: 'TTTTup Legend',
+  20: 'VKU Healthy Legend',
 };
 
 /// Title for [level]; levels past the table keep the top title.

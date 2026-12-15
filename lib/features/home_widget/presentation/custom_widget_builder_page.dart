@@ -199,7 +199,7 @@ class _CustomWidgetBuilderPageState extends State<CustomWidgetBuilderPage> {
                 ? 'At 4 × 2 it shows up to four metrics side by side.'
                 : _size == WidgetSize.large
                 ? 'At 4 × 3 it shows four metrics in a grid.'
-                : 'At 4 × 4 and larger it adds Scan, Water and TTTT buttons.',
+                : 'At 4 × 4 and larger it adds Scan, Water and Vita buttons.',
           ),
           const SizedBox(height: AppDimens.sectionGap),
 

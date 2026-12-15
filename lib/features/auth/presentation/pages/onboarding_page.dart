@@ -17,7 +17,7 @@ enum OnboardingItem {
   ),
   page2(
     icon: 'assets/images/onboarding2.png',
-    description: 'Ask TTTT, your AI coach, about your health and habits.',
+    description: 'Ask Vita, your AI coach, about your health and habits.',
   ),
   page3(
     icon: 'assets/images/onboarding3.png',

@@ -250,7 +250,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   AppListTile(
                     icon: Icons.help_outline_rounded,
                     title: 'Help & support',
-                    subtitle: 'FAQs, Ask TTTT, contact us',
+                    subtitle: 'FAQs, Ask Vita, contact us',
                     onTap: () => context.pushNamed('help-support'),
                   ),
                 ],
@@ -277,8 +277,8 @@ class _ProfilePageState extends State<ProfilePage> {
                 builder: (context, snap) => Center(
                   child: AppCaption(
                     snap.hasData
-                        ? 'TTTTup ${snap.data!.version} (${snap.data!.buildNumber})'
-                        : 'TTTTup',
+                        ? 'VKU Healthy ${snap.data!.version} (${snap.data!.buildNumber})'
+                        : 'VKU Healthy',
                   ),
                 ),
               ),
@@ -338,7 +338,7 @@ class _IdentityCard extends StatelessWidget {
                     Text(
                       profile.fullName.isNotEmpty
                           ? profile.fullName
-                          : 'TTTTup user',
+                          : 'VKU Healthy user',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: context.text.headlineSmall?.copyWith(

@@ -20,11 +20,11 @@ import 'package:vital_up/features/vita/domain/entities/vita_insights.dart';
 import 'package:vital_up/features/vita/domain/repositories/vita_repository.dart';
 import 'package:vital_up/features/vita/presentation/widgets/vita_insight_card.dart';
 
-/// The user's active meal plan with TTTT's note on why it fits. Edit and
+/// The user's active meal plan with Vita's note on why it fits. Edit and
 /// New plan sit in the header; asking Vita for a change is the main
 /// action.
 class VitaDietPlanPage extends StatefulWidget {
-  /// True when opened from Vita's chat, so "Ask TTTT" returns to that chat
+  /// True when opened from Vita's chat, so "Ask Vita" returns to that chat
   /// instead of stacking a new one.
   final bool fromChat;
 
@@ -149,7 +149,7 @@ class _PlanBody extends StatelessWidget {
           const SizedBox(height: AppDimens.cardGap),
         ],
         const SizedBox(height: AppDimens.space4),
-        AppPrimaryButton(label: 'Ask TTTT to change it', onTap: onAskVita),
+        AppPrimaryButton(label: 'Ask Vita to change it', onTap: onAskVita),
       ],
     );
   }

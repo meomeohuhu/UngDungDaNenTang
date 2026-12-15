@@ -60,7 +60,7 @@ async function removeFolder(bucket: string, folder: string): Promise<void> {
 }
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
-const SENDER_EMAIL = "TTTTup Security <privacy@vitalup.live>";
+const SENDER_EMAIL = "VKU Healthy Security <privacy@vitalup.live>";
 
 async function sendResend(body: Record<string, unknown>): Promise<void> {
   const res = await fetch("https://api.resend.com/emails", {
@@ -84,13 +84,13 @@ async function sendDeletionConfirmedEmail(details: UserDeletionDetails): Promise
     from: SENDER_EMAIL,
     to: [userEmail],
     reply_to: SUPPORT_EMAIL,
-    subject: "Your TTTTup account has been deleted",
+    subject: "Your VKU Healthy account has been deleted",
     ...renderDeletionConfirmed(details, deletedAt),
   }).catch((err) => console.error("Failed to send user deletion email:", err));
 
   // 2. Audit note to the privacy and support desks
   await sendResend({
-    from: "TTTTup Audit <privacy@vitalup.live>",
+    from: "VKU Healthy Audit <privacy@vitalup.live>",
     to: [PRIVACY_EMAIL, SUPPORT_EMAIL],
     reply_to: userEmail,
     subject: `[Audit · Account deleted] ${userEmail} (${userName || details.username || "User"})`,

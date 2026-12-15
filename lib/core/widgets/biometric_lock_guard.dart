@@ -72,7 +72,7 @@ class _BiometricLockGuardState extends State<BiometricLockGuard>
       authenticated =
           !await _bioService.canConfirmUser() ||
           await _bioService.authenticate(
-            reason: 'Unlock TTTTup to see your health data',
+            reason: 'Unlock VKU Healthy to see your health data',
           );
     } finally {
       _isAuthenticating = false;
@@ -145,7 +145,7 @@ class _BiometricLockScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: AppDimens.space24),
                 Text(
-                  'TTTTup is Locked',
+                  'VKU Healthy is Locked',
                   style: context.text.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),

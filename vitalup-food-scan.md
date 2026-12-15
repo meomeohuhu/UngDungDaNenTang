@@ -1,4 +1,4 @@
-# TTTTup — Food Scan Feature: Implementation Prompt (v4, free-stack + Groq fallback + Supabase + premium tier)
+# VKU Healthy — Food Scan Feature: Implementation Prompt (v4, free-stack + Groq fallback + Supabase + premium tier)
 
 Paste this whole document as your instruction to Claude Code (or a fresh Claude session with repo access). It is written to be self-contained.
 
@@ -23,7 +23,7 @@ If anything below conflicts with what's already in the repo, stop and show me th
 
 ## 1. Context
 
-TTTTup is a Flutter fitness app using **clean architecture** (domain / data / presentation layers) and the **BLoC pattern**, with a **feature-based directory structure**. `activity_tracking` and `activity_history` already follow these conventions — match their structure, naming, and DI registration pattern exactly.
+VKU Healthy is a Flutter fitness app using **clean architecture** (domain / data / presentation layers) and the **BLoC pattern**, with a **feature-based directory structure**. `activity_tracking` and `activity_history` already follow these conventions — match their structure, naming, and DI registration pattern exactly.
 
 ## 2. Backend choice — free stack, no paid recognition API
 
@@ -164,7 +164,7 @@ This section is a product/monetization addendum. §11.1–11.2 are implementatio
 
 ### 11.1 What to gate (and what not to)
 
-Photo-based recognition is the only part of this feature with real marginal cost risk (API rate limits, potential future paid tiers if you outgrow Gemini/Groq/USDA free quotas) and the only part that feels like a "wow" feature users will pay for. Barcode lookup and manual entry are free, unlimited, and should stay that way — Open Food Facts has no meaningful cost ceiling, and a generous free tier is what gets people using TTTTup daily long enough to convert.
+Photo-based recognition is the only part of this feature with real marginal cost risk (API rate limits, potential future paid tiers if you outgrow Gemini/Groq/USDA free quotas) and the only part that feels like a "wow" feature users will pay for. Barcode lookup and manual entry are free, unlimited, and should stay that way — Open Food Facts has no meaningful cost ceiling, and a generous free tier is what gets people using VKU Healthy daily long enough to convert.
 
 Recommended split:
 
@@ -212,7 +212,7 @@ Since Gemini, Groq, and USDA are all free-tier at low-to-moderate scale, your ac
 - **Cronometer Gold**: roughly $49.99/year (~$4.99/month on the annual plan) — positioned as the mid-tier, micronutrient-focused option.
 - **Lose It! Premium**: $39.99/year — generally the cheapest of the well-known mainstream trackers, focused on fast logging rather than nutrient depth.
 
-Given TTTTup doesn't yet have MyFitnessPal's brand weight or Cronometer's micronutrient-depth differentiator, pricing at the very top of that range would be hard to justify on day one. A reasonable launch position:
+Given VKU Healthy doesn't yet have MyFitnessPal's brand weight or Cronometer's micronutrient-depth differentiator, pricing at the very top of that range would be hard to justify on day one. A reasonable launch position:
 
 - **$4.99/month or $39.99–$44.99/year** — undercuts MyFitnessPal noticeably, sits right around Cronometer/Lose It, and is low-friction enough that the "unlimited AI photo scans" pitch alone can justify it without needing a huge feature list to back it up.
 - Keep a monthly option even though annual is where the margin is — most competitors researched above lead with monthly pricing and only reveal the annual discount on the pricing page, which is standard practice for this category.

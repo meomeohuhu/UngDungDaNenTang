@@ -47,7 +47,7 @@ BEGIN
 
   SELECT jsonb_build_object(
     'user_id', p.id,
-    'username', COALESCE(p.username, 'TTTTup user'),
+    'username', COALESCE(p.username, 'VKU Healthy user'),
     'display_name', p.display_name,
     'avatar_url', p.avatar_url,
     'level', COALESCE(ps.level, 1),
@@ -151,7 +151,7 @@ BEGIN
   SELECT COALESCE(NULLIF(p.display_name, ''), p.username, 'A friend'),
          p.username, p.avatar_url
   INTO v_who, v_username, v_avatar FROM profiles p WHERE p.id = NEW.user_id;
-  v_where := CASE WHEN v_type = 'global' THEN 'all of TTTTup' ELSE v_name END;
+  v_where := CASE WHEN v_type = 'global' THEN 'all of VKU Healthy' ELSE v_name END;
   v_when := CASE WHEN NEW.period = 'month'
     THEN 'in ' || to_char(NEW.period_start, 'FMMonth')
     ELSE 'last week' END;

@@ -1,4 +1,4 @@
-# TTTTup
+# VKU Healthy
 
 Flutter health app (Android first; iOS builds but has no home screen widget,
 push or Crashlytics yet). Tracks activity (GPS workouts), nutrition (AI food
@@ -848,7 +848,7 @@ Route names are GoRouter `name`s.
   Scope and abuse guards (`supabase/functions/vita-chat/guard.ts`, tests
   `node --test supabase/functions/vita-chat/guard.test.ts`): Vita answers
   only the user's health data, general health/nutrition/fitness and how to
-  use TTTTup; rules go in a real system instruction and the chat as real
+  use VKU Healthy; rules go in a real system instruction and the chat as real
   provider turns (`ChatTurn`, `system` / `turns` in `_shared/llm.ts`), the
   snapshot and history are labelled data. Obvious jailbreaks / coding jobs
   get `SCOPE_REFUSAL` with no model call and no quota (patterns are
@@ -1036,7 +1036,7 @@ Route names are GoRouter `name`s.
     `LeaderboardAwardsCard`, profile awards card, Achievements page
     section, `showAwardRulesSheet`) and `award_celebration.dart` (one-time
     dialog for a new trophy, pref `community_award_seen_<uid>`).
-- **subscription (TTTTup Pro):** `vitalup-pro` (`ProPage`: plan, Manage
+- **subscription (VKU Healthy Pro):** `vitalup-pro` (`ProPage`: plan, Manage
   subscription, Restore for Pro users; the paywall otherwise), Profile
   `ProPlanSection` (hidden where Pro can't be bought and the user isn't
   Pro). Pro raises the daily AI caps only (`domain/pro_limits.dart`, keep in
@@ -1051,7 +1051,7 @@ Route names are GoRouter `name`s.
   so (CacheStore, offline last copy); after a purchase / restore it calls
   `sync-subscription` so the AI functions see Pro before the webhook.
   Paywall look (`pro_paywall.dart`): centred hero (badge in a soft brand
-  glow; Pro users see "You're on TTTTup Pro" + plan there), a Free / Pro
+  glow; Pro users see "You're on VKU Healthy Pro" + plan there), a Free / Pro
   "Daily limits" card (`ProLimitsList`: rows stack to "Free 5 · Pro up to
   100" when the columns would squeeze names), plan tiles side by side when
   half the width is `proPlanTileMinWidth` x text scale (else stacked),
@@ -1270,7 +1270,7 @@ Route names are GoRouter `name`s.
   - `support@vitalup.live`: In-app support tickets (from `ContactSupportPage`) delivered to support desk with user diagnostics, and branded confirmation email sent to user.
   - `privacy@vitalup.live`: Receives audit alerts for all mobile and web account deletion requests.
   - `noreply@vitalup.live`: Transactional authentication emails (signup confirmation, magic link, password recovery in `supabase/email_templates/`).
-- **Inbox Avatars:** Custom domain Google Accounts configured for `support@vitalup.live` and `privacy@vitalup.live` to show the TTTTup app logo as sender profile picture in Gmail.
+- **Inbox Avatars:** Custom domain Google Accounts configured for `support@vitalup.live` and `privacy@vitalup.live` to show the VKU Healthy app logo as sender profile picture in Gmail.
 - **Account Deletion Flow:**
   - In-App: `Profile` -> `Settings` -> `Account` -> `Delete Account`. Invokes `delete-account` Edge Function: removes user avatar storage objects, deletes `auth.users` (cascading all RLS-bound records), emails user confirmation, and dispatches audit log to both `privacy@vitalup.live` and `support@vitalup.live`.
   - Web: Form on `vitalup.live/delete-account` submits to `send-email` Edge Function, dispatches receipt to user, and delivers deletion action item to privacy desk.
@@ -1379,7 +1379,7 @@ Route names are GoRouter `name`s.
 
 ### Remaining:
 1. **Production Release Review:** Initial bundle and all required declarations (Health apps / Health Connect, Usage Access video, Location foreground service video, Data safety form) submitted to Google Play Console; currently under review.
-2. **TTTTup Pro setup:** Play Console subscription `vitalup_pro` (monthly + yearly with 7-day trial) and RevenueCat configuration (app, entitlement `pro`, default offering packages, webhook) are set up. `REVENUECAT_GOOGLE_API_KEY` is in `.env` and built into `env.g.dart`. `REVENUECAT_WEBHOOK_SECRET` is set in Supabase. Remaining: generate the secret key (`sk_...`) under RevenueCat Secret API keys and run `supabase secrets set REVENUECAT_SECRET_API_KEY=sk_...`; add `REVENUECAT_GOOGLE_API_KEY` to GitHub Actions `ENV_CONTENT` secret; declare "Purchase history" in Play Console Data safety form.
+2. **VKU Healthy Pro setup:** Play Console subscription `vitalup_pro` (monthly + yearly with 7-day trial) and RevenueCat configuration (app, entitlement `pro`, default offering packages, webhook) are set up. `REVENUECAT_GOOGLE_API_KEY` is in `.env` and built into `env.g.dart`. `REVENUECAT_WEBHOOK_SECRET` is set in Supabase. Remaining: generate the secret key (`sk_...`) under RevenueCat Secret API keys and run `supabase secrets set REVENUECAT_SECRET_API_KEY=sk_...`; add `REVENUECAT_GOOGLE_API_KEY` to GitHub Actions `ENV_CONTENT` secret; declare "Purchase history" in Play Console Data safety form.
 3. **Deploy Website to Production:** Re-upload the clean `website/` directory to Cloudflare Pages (or push to git).
 
 

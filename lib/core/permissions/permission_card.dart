@@ -10,7 +10,7 @@ import 'package:vital_up/core/utils/smooth_ui_helper.dart';
 import 'package:vital_up/core/widgets/app_buttons.dart';
 import 'package:vital_up/core/widgets/app_card.dart';
 
-/// A system permission TTTTup asks for, with the words its card uses.
+/// A system permission VKU Healthy asks for, with the words its card uses.
 /// The system dialog itself can't be restyled: the card explains first,
 /// and the system dialog only follows a tap on Allow.
 enum AppPermission {
@@ -130,7 +130,7 @@ class PermissionAsk {
 
 const _askedPrefix = 'permission_card_asked_';
 
-/// Makes sure [ask.main] is allowed, asking the TTTTup way: nothing when
+/// Makes sure [ask.main] is allowed, asking the VKU Healthy way: nothing when
 /// it already is; otherwise a card that says why (and lists [ask.also]
 /// when missing), then the system dialog only after Allow; when the
 /// system won't ask again, the card offers Settings instead. Returns

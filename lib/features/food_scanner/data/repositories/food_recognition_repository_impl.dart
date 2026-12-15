@@ -18,6 +18,7 @@ import 'package:vital_up/features/food_scanner/data/utils/food_image_encoder.dar
 import 'package:vital_up/features/food_scanner/domain/entities/recognized_food.dart';
 import 'package:vital_up/features/food_scanner/domain/nutrition_sanity.dart';
 import 'package:vital_up/features/food_scanner/domain/repositories/food_recognition_repository.dart';
+import 'package:vital_up/features/ml_insights/data/services/on_device_food_classifier_adapter.dart';
 import 'package:vital_up/core/utils/quota_reset.dart';
 
 /// Top-level so the isolate closure captures only [bytes].
@@ -29,12 +30,14 @@ class FoodRecognitionRepositoryImpl implements FoodRecognitionRepository {
   final SupabaseClient supabaseClient;
   final CacheStore cacheStore;
   final ConnectivityService connectivity;
+  final OnDeviceFoodClassifierAdapter? onDeviceClassifier;
 
   FoodRecognitionRepositoryImpl({
     required this.logger,
     required this.supabaseClient,
     required this.cacheStore,
     required this.connectivity,
+    this.onDeviceClassifier,
   });
 
   /// Upper bound for one recognition round trip. The edge function caps each
@@ -76,8 +79,18 @@ class FoodRecognitionRepositoryImpl implements FoodRecognitionRepository {
         return Right(_toRecognizedFoods(cached.value));
       }
 
-      // Photos aren't queued for later: the user is waiting on the result.
+      // Offline fallback: run the bundled on-device TFLite/MLP food classifier
+      // when available so photo scanning works without a network connection.
       if (!connectivity.hasNetwork) {
+        if (onDeviceClassifier != null) {
+          final offlineFoods = await onDeviceClassifier!.recognizeOffline(
+            original,
+          );
+          if (offlineFoods != null && offlineFoods.isNotEmpty) {
+            logger.i('Served food recognition via on-device ML fallback');
+            return Right(offlineFoods);
+          }
+        }
         return const Left(
           NetworkFailure("You're offline. Search or scan a barcode instead."),
         );

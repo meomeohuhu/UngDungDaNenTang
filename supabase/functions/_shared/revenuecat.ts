@@ -1,4 +1,4 @@
-// RevenueCat REST API helpers: the source of truth for TTTTup Pro.
+// RevenueCat REST API helpers: the source of truth for VKU Healthy Pro.
 //
 // Webhook events can arrive late, twice or out of order, so with a secret
 // API key (REVENUECAT_SECRET_API_KEY) the webhook and sync-subscription ask

@@ -72,7 +72,7 @@ class HealthVitalsService {
       );
       return _health.removeDuplicates(points);
     } catch (e) {
-      debugPrint('TTTT read $type failed: $e');
+      debugPrint('Vita read $type failed: $e');
       return const [];
     }
   }

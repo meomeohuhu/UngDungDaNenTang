@@ -584,7 +584,7 @@ class NutritionRepositoryImpl implements NutritionRepository {
         logger.e('Remote save of barcode "$cleanBarcode" failed: $e');
       }
 
-      // Products users enter stay in TTTTup: nothing is shared with Open
+      // Products users enter stay in VKU Healthy: nothing is shared with Open
       // Food Facts (no user consent, and entries aren't per 100 g).
 
       return const Right(null);

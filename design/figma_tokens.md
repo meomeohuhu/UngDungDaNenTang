@@ -1,4 +1,4 @@
-# TTTTup — Figma tokens reference
+# VKU Healthy — Figma tokens reference
 
 **Source:** https://www.figma.com/design/CbY8DZfkfu8MG63OPvZSYv/Vitalup
 - File key: `CbY8DZfkfu8MG63OPvZSYv`

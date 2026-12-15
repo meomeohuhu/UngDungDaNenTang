@@ -205,7 +205,7 @@ class _ContactSupportPageState extends State<ContactSupportPage> {
       deviceModel: device,
     );
 
-    final emailSubject = '[TTTTup ${_selectedCategory.label}] $subject';
+    final emailSubject = '[VKU Healthy ${_selectedCategory.label}] $subject';
     final emailBody = ticket.toFormattedEmailBody();
     final emailUri = supportMailUri(subject: emailSubject, body: emailBody);
 

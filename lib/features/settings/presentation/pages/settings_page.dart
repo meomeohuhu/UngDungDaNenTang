@@ -245,7 +245,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   AppListTile(
                     icon: Icons.auto_awesome_outlined,
                     title: 'AI coach data',
-                    subtitle: 'What TTTT and AI plans may use',
+                    subtitle: 'What Vita and AI plans may use',
                     onTap: () => context.pushNamed('ai-coach-data'),
                   ),
                   AppListTile(
@@ -269,7 +269,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     future: _packageInfo,
                     builder: (context, snap) => AppListTile(
                       icon: Icons.info_outline_rounded,
-                      title: 'About TTTTup',
+                      title: 'About VKU Healthy',
                       value: snap.hasData
                           ? '${snap.data!.version} (${snap.data!.buildNumber})'
                           : null,

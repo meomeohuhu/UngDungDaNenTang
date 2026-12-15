@@ -97,7 +97,7 @@ BEGIN
 
   SELECT jsonb_build_object(
     'user_id', p.id,
-    'username', COALESCE(p.username, 'TTTTup user'),
+    'username', COALESCE(p.username, 'VKU Healthy user'),
     'display_name', p.display_name,
     'avatar_url', p.avatar_url,
     'level', COALESCE(ps.level, 1),

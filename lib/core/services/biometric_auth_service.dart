@@ -78,7 +78,7 @@ class BiometricAuthService {
 
   /// Trigger biometric authentication prompt
   Future<bool> authenticate({
-    String reason = 'Authenticate to unlock your TTTTup health records',
+    String reason = 'Authenticate to unlock your VKU Healthy health records',
   }) async {
     try {
       return await _auth.authenticate(

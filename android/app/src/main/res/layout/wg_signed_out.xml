@@ -15,7 +15,7 @@
         <TextView android:id="@+id/wg_so_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
     android:fontFamily="@font/nunito_semibold" android:textSize="14dp" android:textColor="@color/wg_text"
     android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"
-    android:text="TTTTup" />
+    android:text="VKU Healthy" />
         <TextView android:id="@+id/wg_so_detail" android:layout_width="wrap_content" android:layout_height="wrap_content"
     android:fontFamily="@font/nunito_regular" android:textSize="12dp" android:textColor="@color/wg_text_secondary"
     android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"

@@ -44,7 +44,7 @@ class _FakePlatform {
 const _ask = PermissionAsk(
   main: AppPermission.camera,
   title: 'Scan your food',
-  message: 'Point your camera at a meal and TTTTup fills in the details.',
+  message: 'Point your camera at a meal and VKU Healthy fills in the details.',
 );
 
 late _FakePlatform _platform;
@@ -195,7 +195,7 @@ void main() {
           also: [AppPermission.notifications],
           title: 'Map your workout',
           message:
-              'TTTTup follows your route while you track, so your '
+              'VKU Healthy follows your route while you track, so your '
               'distance and pace are right.',
         ),
         textScale: c.scale,

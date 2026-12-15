@@ -21,7 +21,7 @@ class FoodScanUtils {
 
   /// Plain text for sharing a meal, e.g.
   /// "Lunch: Dal tadka, Rice\n620 kcal · Protein 22 g · Carbs 90 g\n
-  /// Tracked with TTTTup". [macros] are (name, grams); zero amounts and
+  /// Tracked with VKU Healthy". [macros] are (name, grams); zero amounts and
   /// blank names are left out.
   static String shareText({
     required String mealLabel,
@@ -39,7 +39,7 @@ class FoodScanUtils {
       for (final (name, grams) in macros)
         if (grams > 0) '$name $grams g',
     ];
-    return '$title\n${figures.join(' · ')}\nTracked with TTTTup';
+    return '$title\n${figures.join(' · ')}\nTracked with VKU Healthy';
   }
 
   static double calculateTotalCalories(List<NutritionInfo> nutritionList) {

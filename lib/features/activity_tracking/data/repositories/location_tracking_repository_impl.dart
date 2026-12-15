@@ -43,7 +43,7 @@ class LocationTrackingRepositoryImpl implements LocationTrackingRepository {
         distanceFilter: 1,
         intervalDuration: const Duration(seconds: 1),
         foregroundNotificationConfig: const ForegroundNotificationConfig(
-          notificationTitle: 'TTTTup Active Workout',
+          notificationTitle: 'VKU Healthy Active Workout',
           notificationText: 'Tracking your workout in the background',
           enableWakeLock: true,
           setOngoing: true,
